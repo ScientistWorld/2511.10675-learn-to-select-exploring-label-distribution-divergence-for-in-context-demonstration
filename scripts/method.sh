@@ -10,5 +10,19 @@ set -e
 
 cd /home/user
 
-python method/run_l2d_sst2.py "$@"
-bash scripts/evaluate.sh --output-dir outputs/sst2_core --scores scoring/scores.json
+OUTPUT_DIR="outputs/sst2_core"
+ARGS=("$@")
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --output-dir)
+      OUTPUT_DIR="$2"
+      shift 2
+      ;;
+    *)
+      shift
+      ;;
+  esac
+done
+
+python method/run_l2d_sst2.py "${ARGS[@]}"
+bash scripts/evaluate.sh --output-dir "$OUTPUT_DIR" --scores scoring/scores.json

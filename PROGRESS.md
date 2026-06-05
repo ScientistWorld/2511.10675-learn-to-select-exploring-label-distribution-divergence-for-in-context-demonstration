@@ -7,18 +7,21 @@
 - Implemented independent evaluation in `eval/` that reads method output artifacts and writes `scoring/scores.json`.
 - Downloaded SST-2 parquet files and the required local model snapshots into `data/downloads/` for offline compute jobs.
 - `scripts/run.sh` completed once on a GPU node with the tiny-BERT SLM smoke configuration.
+- `scripts/run.sh` completed with RoBERTa-base on a larger SST-2 subset and reproduced the core TopK+L2D improvement over TopK under the same prompt budget.
 - `python validate.py --compare` passes.
 
 ## Results
 
 - Smoke run `f4bfe045-f4a` completed on scaled SST-2 with `prajjwal1/bert-tiny`, 384 training examples, 96 SLM-validation examples, and 96 test examples.
 - Reproduced smoke scores: Random 89.58%, TopK 90.62%, TopK+L2D 90.62%, w/o Sem 92.71%; SLM validation accuracy 62.50%.
-- This reaches `method_runs`, but not `core_claim`: TopK+L2D tied TopK rather than improving over it, and the SLM accuracy was too low to test the paper's SLM-quality claim.
+- Stronger run `8eef1fa2-39f` completed on scaled SST-2 with RoBERTa-base, 2048 training examples, 512 SLM-validation examples, and 256 test examples.
+- Reproduced core scores: Random 87.89%, TopK 88.67%, TopK+L2D 90.62%, w/o Sem 89.84%; SLM validation accuracy 89.26%.
+- This reaches `core_claim`: TopK+L2D improves over semantic TopK by 1.95 percentage points while keeping 8 shots and the same 30-candidate pool.
 
 ## Remaining
 
-- Run the stronger RoBERTa-base SLM configuration prepared in `scripts/run.sh`.
-- Inspect `scoring/scores.json` after the job completes.
+- Run the added 50-candidate setting to test another paper axis while preserving the same method.
+- Inspect the merged `scoring/scores.json` after the job completes.
 - If TopK+L2D does not beat the baselines, adjust scale or hyperparameters while preserving the paper's procedure.
 
 ## Issues
@@ -27,6 +30,7 @@
 - A broad local `uv pip install` initially selected future package versions and corrupted the root Python package layer because the root filesystem was full. The corrupted layer was removed, dependencies were pinned in `environment/setup.sh`, and download-only tooling was isolated under gitignored `tmp/pylib`.
 - Job `476fcbfe-8a8` exposed a compatibility issue with `prajjwal1/bert-tiny`: its downloaded config lacks `model_type`, so Transformers `AutoTokenizer` could not infer the architecture. The downloader now patches that local config for fresh tiny-BERT downloads, while the method uses the standard Transformers auto classes needed for RoBERTa-base.
 - The successful tiny-BERT smoke run had weak SLM accuracy. The next run switches to `FacebookAI/roberta-base`, the paper's primary SLM, and expands the subset while keeping the same 8-shot, 30-candidate protocol.
+- The RoBERTa-base run supports the core claim on a scaled SST-2 subset; exact paper accuracy is not expected because the reproduction still uses a smaller ICL model and subset.
 
 ## Deviations from Paper
 

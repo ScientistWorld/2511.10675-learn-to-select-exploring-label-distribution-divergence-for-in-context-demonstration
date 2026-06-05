@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -16,5 +16,10 @@
 - Job `f4bfe045-f4a` completed end to end: SLM fine-tuning, semantic retrieval, L2D reranking, ICL classification, and independent evaluation all ran successfully.
 - Smoke scores were Random 89.58%, TopK 90.62%, TopK+L2D 90.62%, and w/o Sem 92.71%, so the core claim is not yet met.
 - Prepared a stronger follow-up run using RoBERTa-base, the paper's primary SLM.
+
+### [2026-06-05 08:30] - core_claim
+- Job `8eef1fa2-39f` reproduced the central claim on scaled SST-2 with RoBERTa-base label distributions.
+- TopK+L2D achieved 90.62% accuracy versus 88.67% for TopK and 87.89% for Random, with the same 8-shot and 30-candidate constraints.
+- Prepared an additional 50-candidate run to probe another paper setting before wrapping up.
 
 ## Stop Justification

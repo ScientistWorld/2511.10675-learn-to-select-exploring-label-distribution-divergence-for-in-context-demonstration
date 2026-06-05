@@ -235,6 +235,7 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("data/downloads/glue_sst2"))
     parser.add_argument("--models-dir", type=Path, default=Path("data/downloads/models"))
     parser.add_argument("--slm-model-name", type=str, default="slm_roberta_base")
+    parser.add_argument("--experiment-name", type=str, default="sst2_core")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/sst2_core"))
     parser.add_argument("--train-size", type=int, default=512)
     parser.add_argument("--test-size", type=int, default=128)
@@ -312,7 +313,7 @@ def main() -> None:
         write_jsonl(args.output_dir / f"{method_name}.jsonl", rows)
 
     metadata = {
-        "experiment": "sst2_core",
+        "experiment": args.experiment_name,
         "dataset": "glue/sst2 validation",
         "train_size": args.train_size,
         "test_size": args.test_size,

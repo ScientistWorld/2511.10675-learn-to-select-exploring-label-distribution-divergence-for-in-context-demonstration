@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run stronger SST-2 TopK+L2D reproduction with RoBERTa-base SLM and larger subset to test the core claim."
+milestone: core_claim
+notes: "Run merged SST-2 evaluation with the reproduced 30-candidate setting plus an added 50-candidate setting for core_claim_plus."

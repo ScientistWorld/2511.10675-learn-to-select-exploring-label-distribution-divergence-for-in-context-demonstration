@@ -33,32 +33,37 @@ def accuracy(rows: list[dict]) -> float:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output-dir", type=Path, default=Path("outputs/sst2_core"))
+    parser.add_argument("--output-dir", type=Path, action="append")
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
 
-    metadata_path = args.output_dir / "metadata.json"
-    if not metadata_path.exists():
-        raise FileNotFoundError(f"missing method metadata: {metadata_path}")
-    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    output_dirs = args.output_dir or [Path("outputs/sst2_core")]
+    experiments = {}
+    for output_dir in output_dirs:
+        metadata_path = output_dir / "metadata.json"
+        if not metadata_path.exists():
+            raise FileNotFoundError(f"missing method metadata: {metadata_path}")
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
 
-    results = {}
-    for artifact_name, score_name in METHOD_MAP.items():
-        path = args.output_dir / f"{artifact_name}.jsonl"
-        if not path.exists():
-            continue
-        rows = read_jsonl(path)
-        results[score_name] = {
-            "accuracy": accuracy(rows),
-            "num_shots": float(metadata["shots"]),
-            "candidate_pool_size": float(metadata["candidate_pool_size"]),
-            "slm_accuracy": float(metadata["slm_validation_accuracy"] * 100.0),
-        }
+        results = {}
+        for artifact_name, score_name in METHOD_MAP.items():
+            path = output_dir / f"{artifact_name}.jsonl"
+            if not path.exists():
+                continue
+            rows = read_jsonl(path)
+            results[score_name] = {
+                "accuracy": accuracy(rows),
+                "num_shots": float(metadata["shots"]),
+                "candidate_pool_size": float(metadata["candidate_pool_size"]),
+                "slm_accuracy": float(metadata["slm_validation_accuracy"] * 100.0),
+            }
 
-    if not results:
-        raise RuntimeError(f"no prediction artifacts found in {args.output_dir}")
+        if not results:
+            raise RuntimeError(f"no prediction artifacts found in {output_dir}")
+        experiment_name = metadata.get("experiment", output_dir.name)
+        experiments[experiment_name] = {"results": results}
 
-    payload = {"experiments": {"sst2_core": {"results": results}}}
+    payload = {"experiments": experiments}
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     args.scores.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))
