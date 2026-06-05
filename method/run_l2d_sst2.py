@@ -23,6 +23,7 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset
 from transformers import (
     AutoModel,
+    AutoModelForCausalLM,
     AutoModelForSeq2SeqLM,
     AutoModelForSequenceClassification,
     AutoTokenizer,
@@ -76,8 +77,8 @@ def mean_pool(last_hidden: torch.Tensor, attention_mask: torch.Tensor) -> torch.
 
 @torch.no_grad()
 def encode_texts(texts: list[str], model_dir: Path, batch_size: int, device: torch.device) -> np.ndarray:
-    tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
-    model = AutoModel.from_pretrained(model_dir, local_files_only=True).to(device)
+    tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True, trust_remote_code=True)
+    model = AutoModel.from_pretrained(model_dir, local_files_only=True, trust_remote_code=True).to(device)
     model.eval()
     vectors: list[torch.Tensor] = []
     for start in range(0, len(texts), batch_size):
@@ -194,6 +195,7 @@ class ICLModel:
     tokenizer: object
     model: object
     device: torch.device
+    model_type: str
 
 
 def make_prompt(train_rows, test_sentence: str, selected: list[int]) -> str:
@@ -204,9 +206,20 @@ def make_prompt(train_rows, test_sentence: str, selected: list[int]) -> str:
     return "\n".join(parts)
 
 
+def format_prompts(tokenizer, prompts: list[str], model_type: str) -> list[str]:
+    if model_type != "causal" or not getattr(tokenizer, "chat_template", None):
+        return prompts
+    formatted = []
+    for prompt in prompts:
+        messages = [{"role": "user", "content": prompt}]
+        formatted.append(tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True))
+    return formatted
+
+
 @torch.no_grad()
 def classify_with_icl(icl: ICLModel, prompts: list[str], batch_size: int) -> list[int]:
     preds = []
+    prompts = format_prompts(icl.tokenizer, prompts, icl.model_type)
     for start in range(0, len(prompts), batch_size):
         enc = icl.tokenizer(
             prompts[start : start + batch_size],
@@ -216,6 +229,8 @@ def classify_with_icl(icl: ICLModel, prompts: list[str], batch_size: int) -> lis
             return_tensors="pt",
         ).to(icl.device)
         out = icl.model.generate(**enc, max_new_tokens=3, do_sample=False)
+        if icl.model_type == "causal":
+            out = out[:, enc["input_ids"].shape[1] :]
         decoded = icl.tokenizer.batch_decode(out, skip_special_tokens=True)
         for text in decoded:
             norm = text.strip().lower()
@@ -235,6 +250,9 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("data/downloads/glue_sst2"))
     parser.add_argument("--models-dir", type=Path, default=Path("data/downloads/models"))
     parser.add_argument("--slm-model-name", type=str, default="slm_roberta_base")
+    parser.add_argument("--embedding-model-name", type=str, default="embedding_model")
+    parser.add_argument("--icl-model-name", type=str, default="icl_model")
+    parser.add_argument("--icl-model-type", choices=["seq2seq", "causal"], default="seq2seq")
     parser.add_argument("--experiment-name", type=str, default="sst2_core")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/sst2_core"))
     parser.add_argument("--train-size", type=int, default=512)
@@ -273,8 +291,8 @@ def main() -> None:
     )
     train_probs = label_distributions(train_texts, slm_dir, args.batch_size, device)
     test_probs = label_distributions(test_texts, slm_dir, args.batch_size, device)
-    train_emb = encode_texts(train_texts, args.models_dir / "embedding_model", args.batch_size, device)
-    test_emb = encode_texts(test_texts, args.models_dir / "embedding_model", args.batch_size, device)
+    train_emb = encode_texts(train_texts, args.models_dir / args.embedding_model_name, args.batch_size, device)
+    test_emb = encode_texts(test_texts, args.models_dir / args.embedding_model_name, args.batch_size, device)
     selections = select_demonstrations(
         train_emb,
         test_emb,
@@ -285,10 +303,16 @@ def main() -> None:
         args.alpha,
     )
 
-    icl_tokenizer = AutoTokenizer.from_pretrained(args.models_dir / "icl_model", local_files_only=True)
-    icl_model = AutoModelForSeq2SeqLM.from_pretrained(args.models_dir / "icl_model", local_files_only=True).to(device)
+    icl_tokenizer = AutoTokenizer.from_pretrained(args.models_dir / args.icl_model_name, local_files_only=True)
+    if args.icl_model_type == "causal":
+        icl_tokenizer.padding_side = "left"
+        if icl_tokenizer.pad_token is None:
+            icl_tokenizer.pad_token = icl_tokenizer.eos_token
+        icl_model = AutoModelForCausalLM.from_pretrained(args.models_dir / args.icl_model_name, local_files_only=True).to(device)
+    else:
+        icl_model = AutoModelForSeq2SeqLM.from_pretrained(args.models_dir / args.icl_model_name, local_files_only=True).to(device)
     icl_model.eval()
-    icl = ICLModel(icl_tokenizer, icl_model, device)
+    icl = ICLModel(icl_tokenizer, icl_model, device, args.icl_model_type)
 
     rng = random.Random(args.seed)
     random_selections = []
@@ -323,9 +347,10 @@ def main() -> None:
         "alpha": args.alpha,
         "seed": args.seed,
         "slm_validation_accuracy": slm_acc,
-        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "embedding_model": args.embedding_model_name,
         "slm_model": args.slm_model_name,
-        "icl_model": "google/flan-t5-small",
+        "icl_model": args.icl_model_name,
+        "icl_model_type": args.icl_model_type,
     }
     (args.output_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
 

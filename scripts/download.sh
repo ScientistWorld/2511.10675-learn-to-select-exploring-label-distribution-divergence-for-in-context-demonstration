@@ -1,13 +1,14 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Estimated total download size: ~1.0 GB
-# Estimated disk usage after extraction: ~1.2 GB
+# Estimated total download size: ~3.3 GB
+# Estimated disk usage after extraction: ~3.6 GB
 #
 # Fetches GLUE/SST-2 plus open HuggingFace models:
-# sentence-transformers/all-MiniLM-L6-v2, prajjwal1/bert-tiny,
-# FacebookAI/roberta-base, and google/flan-t5-small. This must be run on a node
-# with internet before jobs.
+# sentence-transformers/all-MiniLM-L6-v2, Alibaba-NLP/gte-base-en-v1.5,
+# prajjwal1/bert-tiny, FacebookAI/roberta-base, google/flan-t5-small, and
+# Qwen/Qwen2.5-0.5B-Instruct. This must be run on a node with internet before
+# jobs.
 
 set -e
 

@@ -5,6 +5,7 @@
 - Paper analysis completed for the core TopK+L2D algorithm.
 - Implemented a scaled SST-2 reproduction preserving the paper's computational steps: semantic TopK retrieval, fine-tuned BERT-like label-distribution estimation, JS-divergence reranking, and ICL classification.
 - Implemented independent evaluation in `eval/` that reads method output artifacts and writes `scoring/scores.json`.
+- Added an independent baseline runner for random and semantic TopK selection in `baseline/`.
 - Downloaded SST-2 parquet files and the required local model snapshots into `data/downloads/` for offline compute jobs.
 - `scripts/run.sh` completed once on a GPU node with the tiny-BERT SLM smoke configuration.
 - `scripts/run.sh` completed with RoBERTa-base on a larger SST-2 subset and reproduced the core TopK+L2D improvement over TopK under the same prompt budget.
@@ -23,7 +24,8 @@
 
 ## Remaining
 
-- Keep `scores.json` limited to reference-backed experiments and use supplemental score files for additional diagnostics.
+- `scores.json` is limited to reference-backed `sst2_core`; supplemental diagnostics remain documented outside the official target contract.
+- A supplemental job is configured to test the same SST-2 pipeline with the paper-family `Qwen/Qwen2.5-0.5B-Instruct` inference model and `Alibaba-NLP/gte-base-en-v1.5` retriever, writing to `scoring/qwen_gte_scores.json`.
 - Higher milestones would require adding more paper datasets, stronger inference models, or model-scale analyses.
 
 ## Issues
@@ -40,5 +42,6 @@
 
 - The paper uses Qwen2.5-7B-Instruct as the primary ICL model; this scaled reproduction uses `google/flan-t5-small` for the first smoke run to fit the available budget while preserving the ICL demonstration-selection procedure.
 - The paper uses `gte-base-en-v1.5` for semantic retrieval; this reproduction uses `sentence-transformers/all-MiniLM-L6-v2`, a smaller embedding model, for the first scaled experiment.
+- The method runner now supports a supplemental `Qwen/Qwen2.5-0.5B-Instruct` + `Alibaba-NLP/gte-base-en-v1.5` configuration to reduce this model-family deviation in a follow-up run.
 - The paper uses RoBERTa-base for label distribution estimation. This reproduction first used `prajjwal1/bert-tiny` for smoke testing, then used RoBERTa-base for the successful core and supplemental runs.
 - The first job evaluates a subset of SST-2 rather than all seven datasets and the full validation split.

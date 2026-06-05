@@ -17,7 +17,19 @@ set -e
 
 cd /home/user
 
-if [ ! -f outputs/sst2_core/random.jsonl ] || [ ! -f outputs/sst2_core/topk.jsonl ]; then
-  python method/run_l2d_sst2.py "$@"
-fi
-bash scripts/evaluate.sh --output-dir outputs/sst2_core --scores scoring/scores.json
+OUTPUT_DIR="outputs/sst2_baselines"
+ARGS=("$@")
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --output-dir)
+      OUTPUT_DIR="$2"
+      shift 2
+      ;;
+    *)
+      shift
+      ;;
+  esac
+done
+
+python baseline/run_sst2_baselines.py "${ARGS[@]}"
+bash scripts/evaluate.sh --output-dir "$OUTPUT_DIR" --scores scoring/scores.json

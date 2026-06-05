@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer
 
 
 METHOD_FILES = {
@@ -70,8 +70,13 @@ def make_prompt(train_rows: list[dict], test_sentence: str, selected: list[int],
 
 
 @torch.no_grad()
-def classify(tokenizer, model, prompts: list[str], mode: str, batch_size: int, device: torch.device) -> list[int]:
+def classify(tokenizer, model, prompts: list[str], mode: str, model_type: str, batch_size: int, device: torch.device) -> list[int]:
     preds = []
+    if model_type == "causal" and getattr(tokenizer, "chat_template", None):
+        prompts = [
+            tokenizer.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
+            for prompt in prompts
+        ]
     for start in range(0, len(prompts), batch_size):
         enc = tokenizer(
             prompts[start : start + batch_size],
@@ -81,6 +86,8 @@ def classify(tokenizer, model, prompts: list[str], mode: str, batch_size: int, d
             return_tensors="pt",
         ).to(device)
         out = model.generate(**enc, max_new_tokens=3, do_sample=False)
+        if model_type == "causal":
+            out = out[:, enc["input_ids"].shape[1] :]
         decoded = tokenizer.batch_decode(out, skip_special_tokens=True)
         for text in decoded:
             norm = text.strip().lower()
@@ -115,8 +122,16 @@ def main() -> None:
 
     method_rows = {name: read_jsonl(args.selection_dir / filename) for name, filename in METHOD_FILES.items()}
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    tokenizer = AutoTokenizer.from_pretrained(args.models_dir / "icl_model", local_files_only=True)
-    model = AutoModelForSeq2SeqLM.from_pretrained(args.models_dir / "icl_model", local_files_only=True).to(device)
+    icl_model_name = metadata.get("icl_model", "icl_model")
+    model_type = metadata.get("icl_model_type", "seq2seq")
+    tokenizer = AutoTokenizer.from_pretrained(args.models_dir / icl_model_name, local_files_only=True)
+    if model_type == "causal":
+        tokenizer.padding_side = "left"
+        if tokenizer.pad_token is None:
+            tokenizer.pad_token = tokenizer.eos_token
+        model = AutoModelForCausalLM.from_pretrained(args.models_dir / icl_model_name, local_files_only=True).to(device)
+    else:
+        model = AutoModelForSeq2SeqLM.from_pretrained(args.models_dir / icl_model_name, local_files_only=True).to(device)
     model.eval()
 
     for mode in args.label_modes:
@@ -134,7 +149,7 @@ def main() -> None:
                 make_prompt(train_rows, row["sentence"], row["selected_indices"], mode)
                 for row in rows
             ]
-            preds = classify(tokenizer, model, prompts, mode, args.batch_size, device)
+            preds = classify(tokenizer, model, prompts, mode, model_type, args.batch_size, device)
             out_rows = []
             for row, pred in zip(rows, preds):
                 out_row = dict(row)
