@@ -20,5 +20,9 @@
 - Added a supplemental SST-2 candidate-pool setting with 50 retrieved candidates while preserving the same 8-shot prompt budget.
 - The supplemental run again produced a TopK+L2D improvement over random and TopK, recorded in `scoring/supplemental_scores.json`.
 
+### [2026-06-05 00:40] - core_claim_plus
+- Ran the SST-2 noisy-label robustness diagnostic for original, reversed, and arbitrary demonstration labels.
+- The original-label result confirmed the core claim, but reversed and arbitrary labels did not support the paper's secondary robustness claim with the scaled FLAN-T5 inference model, so the milestone remains `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

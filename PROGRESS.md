@@ -19,11 +19,12 @@
 - This reaches `core_claim`: TopK+L2D improves over semantic TopK by 1.95 percentage points while keeping 8 shots and the same 30-candidate pool.
 - Multi-setting run `393ada42-e39` reproduced the core setting again and added a 50-candidate supplemental setting. Both settings produced Random 87.89%, TopK 88.67%, TopK+L2D 92.19%, w/o Sem 91.02%; SLM validation accuracy 90.43%.
 - The 50-candidate result is stored in `scoring/supplemental_scores.json` rather than `scores.json` because the paper does not provide exact reference values for that figure-only axis.
+- Robustness job `b3696807-dd6` completed the SST-2 original/reversed/arbitrary demonstration-label diagnostic. Original labels match the core result: TopK+L2D 92.19%, TopK 88.67%, Random 87.89%. Reversed labels did not reproduce the paper's robustness trend with the scaled inference model: TopK+L2D 87.50%, TopK 89.06%. Arbitrary labels also did not support the secondary claim: TopK+L2D 47.27%, TopK 50.39%.
 
 ## Remaining
 
-- Keep `scores.json` limited to reference-backed experiments and use `supplemental_scores.json` for additional candidate-pool diagnostics.
-- Higher milestones would require adding more paper datasets or model-scale analyses.
+- Keep `scores.json` limited to reference-backed experiments and use supplemental score files for additional diagnostics.
+- Higher milestones would require adding more paper datasets, stronger inference models, or model-scale analyses.
 
 ## Issues
 
@@ -33,6 +34,7 @@
 - The successful tiny-BERT smoke run had weak SLM accuracy. Switching to `FacebookAI/roberta-base`, the paper's primary SLM, fixed this enough to support the core claim while keeping the same 8-shot, 30-candidate protocol.
 - The RoBERTa-base run supports the core claim on a scaled SST-2 subset; exact paper accuracy is not expected because the reproduction still uses a smaller ICL model and subset.
 - `validate.py --compare` rejects unreferenced experiments in `scores.json`, so supplemental candidate-pool diagnostics are stored separately to keep the official score contract valid.
+- The noisy-label robustness diagnostic did not reproduce the paper's reversed/arbitrary-label secondary claim with `google/flan-t5-small`. This appears to be a scale/model-capability limitation rather than an evaluator failure because the original-label condition exactly matches the core artifacts and the job changed only demonstration label text.
 
 ## Deviations from Paper
 

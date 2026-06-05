@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Run SST-2 noisy-label robustness evaluation using existing TopK/L2D selections for original, reversed, and arbitrary demonstration labels."
+notes: "Core TopK+L2D claim and candidate-pool supplemental setting are reproduced. Noisy-label robustness diagnostic completed but did not support the secondary claim with the scaled FLAN-T5 inference model."
