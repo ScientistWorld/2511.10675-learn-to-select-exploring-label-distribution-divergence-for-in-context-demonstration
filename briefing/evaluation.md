@@ -1,15 +1,17 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The primary metric is classification accuracy in percent:
+
+`100 * correct_predictions / evaluated_examples`
+
+Higher accuracy is better. The evaluator also records the number of in-context demonstrations and the number of initially retrieved candidates as resource constraints; lower is better when accuracy is unchanged. The small classifier validation accuracy is reported as a diagnostic for the quality of label-distribution estimates.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The core benchmark is SST-2 binary sentiment classification under an 8-shot prompt budget. Reference values in `scoring/reference.json` come from the paper's Qwen2.5-7B-Instruct SST-2 results: random demonstrations, vanilla TopK selection, the proposed method, and a component ablation.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `label` and `prediction` fields. `scripts/evaluate.sh` reads those artifacts and writes `scoring/scores.json`; it does not import or run code from `method/`. The reproduced run uses a fixed random seed and a scaled subset of SST-2 validation for tractability.

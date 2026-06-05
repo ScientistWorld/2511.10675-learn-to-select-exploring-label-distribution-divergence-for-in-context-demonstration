@@ -16,4 +16,12 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  "torch==2.5.1" \
+  "transformers==4.46.3" \
+  "accelerate==1.1.1" \
+  "pandas==2.2.3" \
+  "pyarrow==18.1.0" \
+  "scikit-learn==1.5.2" \
+  "sentencepiece==0.2.0" \
+  "protobuf==5.28.3"

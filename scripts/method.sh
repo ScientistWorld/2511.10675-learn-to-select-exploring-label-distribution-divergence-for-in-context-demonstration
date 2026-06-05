@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/run_l2d_sst2.py "$@"
+bash scripts/evaluate.sh --output-dir outputs/sst2_core --scores scoring/scores.json

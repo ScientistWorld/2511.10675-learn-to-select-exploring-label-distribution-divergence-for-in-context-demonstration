@@ -2,36 +2,30 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis completed for the core TopK+L2D algorithm.
+- Implemented a scaled SST-2 reproduction preserving the paper's computational steps: semantic TopK retrieval, fine-tuned BERT-like label-distribution estimation, JS-divergence reranking, and ICL classification.
+- Implemented independent evaluation in `eval/` that reads method output artifacts and writes `scoring/scores.json`.
+- Downloaded SST-2 parquet files and the required local model snapshots into `data/downloads/` for offline compute jobs.
+- `python validate.py --reference-only` passes.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. The first compute job is prepared to run the method and evaluator on a scaled SST-2 setting.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run `scripts/run.sh` on a GPU node.
+- Inspect `scoring/scores.json` after the job completes.
+- If TopK+L2D does not beat the baselines, adjust scale or hyperparameters while preserving the paper's procedure.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The inherited workspace had no implementation beyond placeholders.
+- A broad local `uv pip install` initially selected future package versions and corrupted the root Python package layer because the root filesystem was full. The corrupted layer was removed, dependencies were pinned in `environment/setup.sh`, and download-only tooling was isolated under gitignored `tmp/pylib`.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper uses Qwen2.5-7B-Instruct as the primary ICL model; this scaled reproduction uses `google/flan-t5-small` for the first smoke run to fit the available budget while preserving the ICL demonstration-selection procedure.
+- The paper uses `gte-base-en-v1.5` for semantic retrieval; this reproduction uses `sentence-transformers/all-MiniLM-L6-v2`, a smaller embedding model, for the first scaled experiment.
+- The paper uses RoBERTa-base for label distribution estimation; this reproduction uses `prajjwal1/bert-tiny`, a BERT-like model, for the first scaled experiment.
+- The first job evaluates a subset of SST-2 rather than all seven datasets and the full validation split.

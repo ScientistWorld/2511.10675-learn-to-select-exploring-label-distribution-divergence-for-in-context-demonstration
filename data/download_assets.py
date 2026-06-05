@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Download the public data and open models used by this reproduction."""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+from huggingface_hub import snapshot_download
+
+
+ASSETS = {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "slm_model": "prajjwal1/bert-tiny",
+    "icl_model": "google/flan-t5-small",
+}
+
+BASE_MODEL_ALLOW_PATTERNS = [
+    "*.json",
+    "*.txt",
+    "*.model",
+    "README.md",
+    "modules.json",
+    "sentence_bert_config.json",
+    "config_sentence_transformers.json",
+]
+
+MODEL_WEIGHT_PATTERNS = {
+    "embedding_model": ["model.safetensors"],
+    "slm_model": ["pytorch_model.bin"],
+    "icl_model": ["model.safetensors"],
+}
+
+SST2_FILES = {
+    "train": "https://huggingface.co/datasets/nyu-mll/glue/resolve/main/sst2/train-00000-of-00001.parquet",
+    "validation": "https://huggingface.co/datasets/nyu-mll/glue/resolve/main/sst2/validation-00000-of-00001.parquet",
+}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path("data/downloads"))
+    args = parser.parse_args()
+
+    root = args.root.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    dataset_dir = root / "glue_sst2"
+    dataset_dir.mkdir(exist_ok=True)
+    for split, url in SST2_FILES.items():
+        out = dataset_dir / f"{split}.parquet"
+        if not out.exists():
+            subprocess.run(["curl", "-L", "--fail", url, "-o", str(out)], check=True)
+
+    models_dir = root / "models"
+    models_dir.mkdir(exist_ok=True)
+    for name, repo_id in ASSETS.items():
+        local_dir = models_dir / name
+        if not local_dir.exists():
+            snapshot_download(
+                repo_id=repo_id,
+                local_dir=str(local_dir),
+                local_dir_use_symlinks=False,
+                allow_patterns=BASE_MODEL_ALLOW_PATTERNS + MODEL_WEIGHT_PATTERNS[name],
+            )
+
+
+if __name__ == "__main__":
+    main()

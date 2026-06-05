@@ -70,6 +70,8 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+tmp/*
+!tmp/.gitkeep
 .venv/
 venv/
 env/

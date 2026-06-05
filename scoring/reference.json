@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "sst2_core": {
+      "description": "SST-2 8-shot in-context text classification with Qwen2.5-7B-Instruct from the paper's Table 2 and Table 4. Shot count and candidate pool size are resource constraints: the method should improve selection quality without adding more demonstrations or retrieved candidates.",
+      "weight": 1.0,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "num_shots": {"higher_is_better": false, "coefficient": -0.2},
+        "candidate_pool_size": {"higher_is_better": false, "coefficient": -0.1},
+        "slm_accuracy": {"higher_is_better": true, "coefficient": 0.2}
+      },
+      "results": {
+        "random": {"type": "baseline", "accuracy": 95.22, "num_shots": 8, "candidate_pool_size": 30, "slm_accuracy": 91.76},
+        "topk": {"type": "baseline", "accuracy": 96.05, "num_shots": 8, "candidate_pool_size": 30, "slm_accuracy": 91.76},
+        "topk_l2d": {"type": "proposed", "accuracy": 96.49, "num_shots": 8, "candidate_pool_size": 30, "slm_accuracy": 91.76},
+        "l2d_wo_sem": {"type": "proposed", "accuracy": 94.31, "num_shots": 8, "candidate_pool_size": 30, "slm_accuracy": 91.76}
+      }
+    }
+  }
+}
