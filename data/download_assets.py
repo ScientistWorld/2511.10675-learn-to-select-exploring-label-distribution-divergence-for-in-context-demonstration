@@ -15,6 +15,7 @@ from huggingface_hub import snapshot_download
 ASSETS = {
     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
     "slm_model": "prajjwal1/bert-tiny",
+    "slm_roberta_base": "FacebookAI/roberta-base",
     "icl_model": "google/flan-t5-small",
 }
 
@@ -31,6 +32,7 @@ BASE_MODEL_ALLOW_PATTERNS = [
 MODEL_WEIGHT_PATTERNS = {
     "embedding_model": ["model.safetensors"],
     "slm_model": ["pytorch_model.bin"],
+    "slm_roberta_base": ["model.safetensors"],
     "icl_model": ["model.safetensors"],
 }
 

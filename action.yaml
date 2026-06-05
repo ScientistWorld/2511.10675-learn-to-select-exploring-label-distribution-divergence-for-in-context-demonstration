@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Retry GPU smoke run after fixing bert-tiny SLM loading; expected to produce outputs/sst2_core artifacts and scoring/scores.json."
+test: false
+milestone: method_runs
+notes: "Run stronger SST-2 TopK+L2D reproduction with RoBERTa-base SLM and larger subset to test the core claim."

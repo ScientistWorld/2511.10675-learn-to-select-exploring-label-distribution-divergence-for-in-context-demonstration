@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import random
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,10 +24,8 @@ from torch.utils.data import Dataset
 from transformers import (
     AutoModel,
     AutoModelForSeq2SeqLM,
+    AutoModelForSequenceClassification,
     AutoTokenizer,
-    BertConfig,
-    BertForSequenceClassification,
-    BertTokenizerFast,
     DataCollatorWithPadding,
     Trainer,
     TrainingArguments,
@@ -97,11 +96,12 @@ def compute_accuracy(eval_pred) -> dict[str, float]:
 
 
 def train_slm(train_ds, val_ds, model_dir: Path, out_dir: Path, epochs: float, batch_size: int, seed: int):
-    tokenizer = BertTokenizerFast.from_pretrained(model_dir, local_files_only=True)
-    config = BertConfig.from_pretrained(model_dir, num_labels=2, local_files_only=True)
-    model = BertForSequenceClassification.from_pretrained(
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
+    model = AutoModelForSequenceClassification.from_pretrained(
         model_dir,
-        config=config,
+        num_labels=2,
         local_files_only=True,
     )
     args = TrainingArguments(
@@ -135,8 +135,8 @@ def train_slm(train_ds, val_ds, model_dir: Path, out_dir: Path, epochs: float, b
 
 @torch.no_grad()
 def label_distributions(texts: list[str], slm_dir: Path, batch_size: int, device: torch.device) -> np.ndarray:
-    tokenizer = BertTokenizerFast.from_pretrained(slm_dir, local_files_only=True)
-    model = BertForSequenceClassification.from_pretrained(slm_dir, local_files_only=True).to(device)
+    tokenizer = AutoTokenizer.from_pretrained(slm_dir, local_files_only=True)
+    model = AutoModelForSequenceClassification.from_pretrained(slm_dir, local_files_only=True).to(device)
     model.eval()
     probs = []
     for start in range(0, len(texts), batch_size):
@@ -234,6 +234,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=Path("data/downloads/glue_sst2"))
     parser.add_argument("--models-dir", type=Path, default=Path("data/downloads/models"))
+    parser.add_argument("--slm-model-name", type=str, default="slm_roberta_base")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/sst2_core"))
     parser.add_argument("--train-size", type=int, default=512)
     parser.add_argument("--test-size", type=int, default=128)
@@ -257,11 +258,13 @@ def main() -> None:
     train_texts = [r["sentence"] for r in train_rows]
     test_texts = [r["sentence"] for r in test_rows]
 
+    if args.output_dir.exists():
+        shutil.rmtree(args.output_dir)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     slm_dir, slm_acc = train_slm(
         train_rows,
         val_rows,
-        args.models_dir / "slm_model",
+        args.models_dir / args.slm_model_name,
         Path("checkpoints/slm_sst2"),
         args.slm_epochs,
         args.batch_size,
@@ -319,7 +322,7 @@ def main() -> None:
         "seed": args.seed,
         "slm_validation_accuracy": slm_acc,
         "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
-        "slm_model": "prajjwal1/bert-tiny",
+        "slm_model": args.slm_model_name,
         "icl_model": "google/flan-t5-small",
     }
     (args.output_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")

@@ -14,11 +14,12 @@ set -e
 cd /home/user
 
 bash scripts/method.sh \
-  --train-size 384 \
-  --slm-val-size 96 \
-  --test-size 96 \
-  --slm-epochs 2 \
+  --train-size 2048 \
+  --slm-val-size 512 \
+  --test-size 256 \
+  --slm-epochs 3 \
   --shots 8 \
   --candidates 30 \
   --batch-size 16 \
+  --slm-model-name slm_roberta_base \
   --seed 13
