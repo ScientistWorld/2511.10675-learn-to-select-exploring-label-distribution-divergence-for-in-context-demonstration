@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: ""
+notes: "Run supplemental SST-2 TopK+L2D with Qwen2.5-0.5B-Instruct and gte-base-en-v1.5; write separate qwen_gte_scores.json while preserving validated core scores."
