@@ -61,11 +61,11 @@ Higher accuracy is better. The evaluator also records the number of in-context d
 
 ## Baselines and Targets
 
-The core benchmark is SST-2 binary sentiment classification under an 8-shot prompt budget. Reference values in `scoring/reference.json` come from the paper's Qwen2.5-7B-Instruct SST-2 results: random demonstrations, vanilla TopK selection, the proposed method, and a component ablation.
+The core benchmark is SST-2 binary sentiment classification under an 8-shot prompt budget. Reference values in `scoring/reference.json` come from the paper's Qwen2.5-7B-Instruct SST-2 results: random demonstrations, vanilla TopK selection, the proposed method, and a component ablation. The scaled reproduction keeps the selection procedure and prompt budget but uses `google/flan-t5-small` as the fixed in-context inference model, so absolute accuracies are expected to differ from the Qwen2.5-7B paper table. The comparison target is the relative gain of TopK+L2D over TopK under the same resource constraints.
 
 ## Evaluation Protocol
 
-Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `label` and `prediction` fields. `scripts/evaluate.sh` reads those artifacts and writes `scoring/scores.json`; it does not import or run code from `method/`. The reproduced run uses a fixed random seed and a scaled subset of SST-2 validation for tractability.
+Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `label` and `prediction` fields. Each evaluated output directory must also contain `metadata.json` with `experiment`, `shots`, `candidate_pool_size`, and `slm_validation_accuracy` fields. `scripts/evaluate.sh` reads those artifacts and writes `scoring/scores.json`; it does not import or run code from `method/`. The reproduced run uses a fixed random seed and a scaled subset of SST-2 validation for tractability.
 
 ---
 
@@ -115,12 +115,42 @@ Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `lab
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 00:00] - none
+- Read the paper and identified the TopK + Label Distribution Divergence algorithm for in-context demonstration selection.
+- Defined the SST-2 core benchmark, paper reference metrics, and reusable evaluation contract.
+
+### [2026-06-05 00:00] - method_runs
+- Implemented the paper's actual two-stage method: semantic TopK retrieval, fine-tuned BERT-like label distribution estimation, JS-divergence reranking, and ICL classification.
+- Verified the method writes prediction artifacts that can be scored without importing from `method/`.
+
+### [2026-06-05 00:00] - core_claim
+- Ran the scaled SST-2 core experiment with 8 demonstrations and a 30-example candidate pool.
+- TopK+L2D achieved 92.19% accuracy versus 88.67% for TopK and 87.89% for random selection.
+
+### [2026-06-05 00:00] - core_claim_plus
+- Added a supplemental SST-2 candidate-pool setting with 50 retrieved candidates while preserving the same 8-shot prompt budget.
+- The supplemental run again produced a TopK+L2D improvement over random and TopK, recorded in `scoring/supplemental_scores.json`.
+
+### [2026-06-05 00:40] - core_claim_plus
+- Ran the SST-2 noisy-label robustness diagnostic for original, reversed, and arbitrary demonstration labels.
+- The original-label result confirmed the core claim, but reversed and arbitrary labels did not support the paper's secondary robustness claim with the scaled FLAN-T5 inference model, so the milestone remains `core_claim_plus`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
