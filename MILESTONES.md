@@ -28,5 +28,4 @@
 - Kept official `scores.json` reference-backed and moved the figure-only candidate-pool setting to `scoring/supplemental_scores.json`.
 
 ## Stop Justification
-
-Stopped at `core_claim_plus`: the reusable environment reproduces the paper's central TopK+L2D improvement on a scaled SST-2 benchmark, validates cleanly, and includes one additional candidate-pool diagnostic. Reaching higher milestones would require adding more paper datasets or larger inference models beyond the current scoped reproduction.
+- Completed at milestone `core_claim_plus`.
