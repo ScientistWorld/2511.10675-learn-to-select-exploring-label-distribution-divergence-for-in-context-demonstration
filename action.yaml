@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Core TopK+L2D claim and candidate-pool supplemental setting are reproduced. Noisy-label robustness diagnostic completed but did not support the secondary claim with the scaled FLAN-T5 inference model."
+milestone: core_claim
+notes: ""
