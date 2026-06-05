@@ -3,28 +3,28 @@
     "sst2_core": {
       "results": {
         "random": {
-          "accuracy": 89.58333333333333,
+          "accuracy": 87.890625,
           "num_shots": 8.0,
           "candidate_pool_size": 30.0,
-          "slm_accuracy": 62.5
+          "slm_accuracy": 89.2578125
         },
         "topk": {
-          "accuracy": 90.625,
+          "accuracy": 88.671875,
           "num_shots": 8.0,
           "candidate_pool_size": 30.0,
-          "slm_accuracy": 62.5
+          "slm_accuracy": 89.2578125
         },
         "topk_l2d": {
           "accuracy": 90.625,
           "num_shots": 8.0,
           "candidate_pool_size": 30.0,
-          "slm_accuracy": 62.5
+          "slm_accuracy": 89.2578125
         },
         "l2d_wo_sem": {
-          "accuracy": 92.70833333333333,
+          "accuracy": 89.84375,
           "num_shots": 8.0,
           "candidate_pool_size": 30.0,
-          "slm_accuracy": 62.5
+          "slm_accuracy": 89.2578125
         }
       }
     }
