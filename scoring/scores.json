@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "sst2_core": {
+      "results": {
+        "random": {
+          "accuracy": 89.58333333333333,
+          "num_shots": 8.0,
+          "candidate_pool_size": 30.0,
+          "slm_accuracy": 62.5
+        },
+        "topk": {
+          "accuracy": 90.625,
+          "num_shots": 8.0,
+          "candidate_pool_size": 30.0,
+          "slm_accuracy": 62.5
+        },
+        "topk_l2d": {
+          "accuracy": 90.625,
+          "num_shots": 8.0,
+          "candidate_pool_size": 30.0,
+          "slm_accuracy": 62.5
+        },
+        "l2d_wo_sem": {
+          "accuracy": 92.70833333333333,
+          "num_shots": 8.0,
+          "candidate_pool_size": 30.0,
+          "slm_accuracy": 62.5
+        }
+      }
+    }
+  }
+}
