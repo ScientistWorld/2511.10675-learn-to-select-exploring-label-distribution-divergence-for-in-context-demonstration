@@ -23,8 +23,10 @@ from torch.utils.data import Dataset
 from transformers import (
     AutoModel,
     AutoModelForSeq2SeqLM,
-    AutoModelForSequenceClassification,
     AutoTokenizer,
+    BertConfig,
+    BertForSequenceClassification,
+    BertTokenizerFast,
     DataCollatorWithPadding,
     Trainer,
     TrainingArguments,
@@ -95,10 +97,11 @@ def compute_accuracy(eval_pred) -> dict[str, float]:
 
 
 def train_slm(train_ds, val_ds, model_dir: Path, out_dir: Path, epochs: float, batch_size: int, seed: int):
-    tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
-    model = AutoModelForSequenceClassification.from_pretrained(
+    tokenizer = BertTokenizerFast.from_pretrained(model_dir, local_files_only=True)
+    config = BertConfig.from_pretrained(model_dir, num_labels=2, local_files_only=True)
+    model = BertForSequenceClassification.from_pretrained(
         model_dir,
-        num_labels=2,
+        config=config,
         local_files_only=True,
     )
     args = TrainingArguments(
@@ -132,8 +135,8 @@ def train_slm(train_ds, val_ds, model_dir: Path, out_dir: Path, epochs: float, b
 
 @torch.no_grad()
 def label_distributions(texts: list[str], slm_dir: Path, batch_size: int, device: torch.device) -> np.ndarray:
-    tokenizer = AutoTokenizer.from_pretrained(slm_dir, local_files_only=True)
-    model = AutoModelForSequenceClassification.from_pretrained(slm_dir, local_files_only=True).to(device)
+    tokenizer = BertTokenizerFast.from_pretrained(slm_dir, local_files_only=True)
+    model = BertForSequenceClassification.from_pretrained(slm_dir, local_files_only=True).to(device)
     model.eval()
     probs = []
     for start in range(0, len(texts), batch_size):

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -64,6 +65,12 @@ def main() -> None:
                 local_dir_use_symlinks=False,
                 allow_patterns=BASE_MODEL_ALLOW_PATTERNS + MODEL_WEIGHT_PATTERNS[name],
             )
+        if name == "slm_model":
+            config_path = local_dir / "config.json"
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            if "model_type" not in config:
+                config["model_type"] = "bert"
+                config_path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

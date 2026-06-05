@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke run for the scaled SST-2 TopK+L2D implementation; expected to produce outputs/sst2_core artifacts and scoring/scores.json."
+notes: "Retry GPU smoke run after fixing bert-tiny SLM loading; expected to produce outputs/sst2_core artifacts and scoring/scores.json."

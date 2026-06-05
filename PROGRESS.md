@@ -10,11 +10,11 @@
 
 ## Results
 
-- No reproduced scores yet. The first compute job is prepared to run the method and evaluator on a scaled SST-2 setting.
+- No reproduced scores yet. Job `476fcbfe-8a8` failed during SLM initialization before training or evaluation artifacts were produced.
 
 ## Remaining
 
-- Run `scripts/run.sh` on a GPU node.
+- Retry `scripts/run.sh` on a GPU node after the SLM loader fix.
 - Inspect `scoring/scores.json` after the job completes.
 - If TopK+L2D does not beat the baselines, adjust scale or hyperparameters while preserving the paper's procedure.
 
@@ -22,6 +22,7 @@
 
 - The inherited workspace had no implementation beyond placeholders.
 - A broad local `uv pip install` initially selected future package versions and corrupted the root Python package layer because the root filesystem was full. The corrupted layer was removed, dependencies were pinned in `environment/setup.sh`, and download-only tooling was isolated under gitignored `tmp/pylib`.
+- Job `476fcbfe-8a8` exposed a compatibility issue with `prajjwal1/bert-tiny`: its downloaded config lacks `model_type`, so Transformers `AutoTokenizer` could not infer the architecture. The method now uses explicit BERT tokenizer/model classes for the SLM, and the downloader patches the local config with `model_type: bert` for fresh downloads.
 
 ## Deviations from Paper
 
