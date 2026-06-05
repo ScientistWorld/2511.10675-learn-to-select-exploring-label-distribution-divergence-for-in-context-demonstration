@@ -40,6 +40,8 @@ python method/run_l2d_sst2.py \
   --seed 13
 
 bash scripts/evaluate.sh \
-  --output-dir outputs/sst2_core \
-  --output-dir outputs/sst2_candidates_50 \
   --scores scoring/scores.json
+
+bash scripts/evaluate.sh \
+  --output-dir outputs/sst2_candidates_50 \
+  --scores scoring/supplemental_scores.json

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -22,4 +22,11 @@
 - TopK+L2D achieved 90.62% accuracy versus 88.67% for TopK and 87.89% for Random, with the same 8-shot and 30-candidate constraints.
 - Prepared an additional 50-candidate run to probe another paper setting before wrapping up.
 
+### [2026-06-05 08:35] - core_claim_plus
+- Job `393ada42-e39` reran the core setting and added a 50-candidate supplemental setting.
+- TopK+L2D achieved 92.19% accuracy in both settings, above TopK at 88.67% and Random at 87.89%; w/o Sem reached 91.02%.
+- Kept official `scores.json` reference-backed and moved the figure-only candidate-pool setting to `scoring/supplemental_scores.json`.
+
 ## Stop Justification
+
+Stopped at `core_claim_plus`: the reusable environment reproduces the paper's central TopK+L2D improvement on a scaled SST-2 benchmark, validates cleanly, and includes one additional candidate-pool diagnostic. Reaching higher milestones would require adding more paper datasets or larger inference models beyond the current scoped reproduction.

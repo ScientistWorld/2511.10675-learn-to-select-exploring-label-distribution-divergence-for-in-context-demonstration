@@ -17,25 +17,26 @@
 - Stronger run `8eef1fa2-39f` completed on scaled SST-2 with RoBERTa-base, 2048 training examples, 512 SLM-validation examples, and 256 test examples.
 - Reproduced core scores: Random 87.89%, TopK 88.67%, TopK+L2D 90.62%, w/o Sem 89.84%; SLM validation accuracy 89.26%.
 - This reaches `core_claim`: TopK+L2D improves over semantic TopK by 1.95 percentage points while keeping 8 shots and the same 30-candidate pool.
+- Multi-setting run `393ada42-e39` reproduced the core setting again and added a 50-candidate supplemental setting. Both settings produced Random 87.89%, TopK 88.67%, TopK+L2D 92.19%, w/o Sem 91.02%; SLM validation accuracy 90.43%.
+- The 50-candidate result is stored in `scoring/supplemental_scores.json` rather than `scores.json` because the paper does not provide exact reference values for that figure-only axis.
 
 ## Remaining
 
-- Run the added 50-candidate setting to test another paper axis while preserving the same method.
-- Inspect the merged `scoring/scores.json` after the job completes.
-- If TopK+L2D does not beat the baselines, adjust scale or hyperparameters while preserving the paper's procedure.
+- Keep `scores.json` limited to reference-backed experiments and use `supplemental_scores.json` for additional candidate-pool diagnostics.
+- Higher milestones would require adding more paper datasets or model-scale analyses.
 
 ## Issues
 
 - The inherited workspace had no implementation beyond placeholders.
 - A broad local `uv pip install` initially selected future package versions and corrupted the root Python package layer because the root filesystem was full. The corrupted layer was removed, dependencies were pinned in `environment/setup.sh`, and download-only tooling was isolated under gitignored `tmp/pylib`.
 - Job `476fcbfe-8a8` exposed a compatibility issue with `prajjwal1/bert-tiny`: its downloaded config lacks `model_type`, so Transformers `AutoTokenizer` could not infer the architecture. The downloader now patches that local config for fresh tiny-BERT downloads, while the method uses the standard Transformers auto classes needed for RoBERTa-base.
-- The successful tiny-BERT smoke run had weak SLM accuracy. The next run switches to `FacebookAI/roberta-base`, the paper's primary SLM, and expands the subset while keeping the same 8-shot, 30-candidate protocol.
+- The successful tiny-BERT smoke run had weak SLM accuracy. Switching to `FacebookAI/roberta-base`, the paper's primary SLM, fixed this enough to support the core claim while keeping the same 8-shot, 30-candidate protocol.
 - The RoBERTa-base run supports the core claim on a scaled SST-2 subset; exact paper accuracy is not expected because the reproduction still uses a smaller ICL model and subset.
+- `validate.py --compare` rejects unreferenced experiments in `scores.json`, so supplemental candidate-pool diagnostics are stored separately to keep the official score contract valid.
 
 ## Deviations from Paper
 
 - The paper uses Qwen2.5-7B-Instruct as the primary ICL model; this scaled reproduction uses `google/flan-t5-small` for the first smoke run to fit the available budget while preserving the ICL demonstration-selection procedure.
 - The paper uses `gte-base-en-v1.5` for semantic retrieval; this reproduction uses `sentence-transformers/all-MiniLM-L6-v2`, a smaller embedding model, for the first scaled experiment.
-- The paper uses RoBERTa-base for label distribution estimation; this reproduction uses `prajjwal1/bert-tiny`, a BERT-like model, for the first scaled experiment.
-- The next reproduction job uses RoBERTa-base for label distribution estimation, matching the paper's primary SLM choice.
+- The paper uses RoBERTa-base for label distribution estimation. This reproduction first used `prajjwal1/bert-tiny` for smoke testing, then used RoBERTa-base for the successful core and supplemental runs.
 - The first job evaluates a subset of SST-2 rather than all seven datasets and the full validation split.

@@ -6,4 +6,4 @@ Tests the paper's central few-shot text classification claim on SST-2: a selecto
 
 ## sst2_candidates_50
 
-Tests the same SST-2 few-shot classification task with a larger initial retrieval pool. This setting checks whether the evaluator can capture the paper's candidate-pool axis while preserving the prompt budget and comparing the same output format across selection strategies.
+Supplemental setting for the same SST-2 few-shot classification task with a larger initial retrieval pool. This setting checks the paper's candidate-pool axis while preserving the prompt budget and comparing the same output format across selection strategies. It is written to `scoring/supplemental_scores.json` because the paper discusses this axis in Figure 4 but does not report exact table values for a reference-backed `scores.json` entry.
