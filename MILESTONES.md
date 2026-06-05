@@ -10,4 +10,4 @@
 - Packaged independent evaluation in `eval/` and validated the official score contract with `python validate.py --compare`.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
