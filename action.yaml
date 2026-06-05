@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Reproduced the core TopK+L2D claim on scaled SST-2 and added a supplemental candidate-pool setting. Validation passes and the environment is packaged."
+notes: "Run SST-2 noisy-label robustness evaluation using existing TopK/L2D selections for original, reversed, and arbitrary demonstration labels."

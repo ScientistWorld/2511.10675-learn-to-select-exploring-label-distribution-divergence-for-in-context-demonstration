@@ -13,35 +13,14 @@ set -e
 
 cd /home/user
 
-python method/run_l2d_sst2.py \
-  --train-size 2048 \
-  --slm-val-size 512 \
-  --test-size 256 \
-  --slm-epochs 3 \
-  --shots 8 \
-  --candidates 30 \
-  --batch-size 16 \
-  --slm-model-name slm_roberta_base \
-  --experiment-name sst2_core \
-  --output-dir outputs/sst2_core \
-  --seed 13
-
-python method/run_l2d_sst2.py \
-  --train-size 2048 \
-  --slm-val-size 512 \
-  --test-size 256 \
-  --slm-epochs 3 \
-  --shots 8 \
-  --candidates 50 \
-  --batch-size 16 \
-  --slm-model-name slm_roberta_base \
-  --experiment-name sst2_candidates_50 \
-  --output-dir outputs/sst2_candidates_50 \
-  --seed 13
+python method/run_label_robustness_sst2.py \
+  --selection-dir outputs/sst2_core \
+  --output-root outputs \
+  --label-modes original reverse arbitrary \
+  --batch-size 16
 
 bash scripts/evaluate.sh \
-  --scores scoring/scores.json
-
-bash scripts/evaluate.sh \
-  --output-dir outputs/sst2_candidates_50 \
-  --scores scoring/supplemental_scores.json
+  --output-dir outputs/sst2_labels_original \
+  --output-dir outputs/sst2_labels_reverse \
+  --output-dir outputs/sst2_labels_arbitrary \
+  --scores scoring/label_robustness_scores.json

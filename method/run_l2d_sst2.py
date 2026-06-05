@@ -317,6 +317,7 @@ def main() -> None:
         "dataset": "glue/sst2 validation",
         "train_size": args.train_size,
         "test_size": args.test_size,
+        "slm_val_size": args.slm_val_size,
         "shots": args.shots,
         "candidate_pool_size": args.candidates,
         "alpha": args.alpha,
