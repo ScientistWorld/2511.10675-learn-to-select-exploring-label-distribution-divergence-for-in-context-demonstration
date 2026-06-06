@@ -5,12 +5,14 @@
       "weight": 1.0,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of trusted SST-2 validation labels predicted correctly."},
         "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Mean per-class recall on SST-2, included to catch sentiment-label shortcuts that inflate overall accuracy."},
         "macro_f1": {"higher_is_better": true, "coefficient": 0.3, "description": "Unweighted mean F1 across sentiment labels, included to reward methods that maintain precision and recall for both classes."},
-        "num_shots": {"higher_is_better": false, "coefficient": -0.2},
-        "candidate_pool_size": {"higher_is_better": false, "coefficient": -0.1},
-        "slm_accuracy": {"higher_is_better": true, "coefficient": 0.2}
+        "num_shots": {"higher_is_better": false, "coefficient": -0.1, "description": "Declared in-context demonstration budget used by the method."},
+        "mean_selected_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean number of selected demonstration indices actually reported per evaluated prediction."},
+        "selection_duplicate_rate": {"higher_is_better": false, "coefficient": -0.2, "description": "Fraction of selected demonstration slots wasted on duplicate indices, which catches degenerate prompt-budget gaming."},
+        "candidate_pool_size": {"higher_is_better": false, "coefficient": -0.1, "description": "Declared retrieval candidate-pool budget used before final demonstration selection."},
+        "slm_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Auxiliary label-estimator validation accuracy retained as a diagnostic rather than a ranking objective."}
       },
       "results": {
         "random": {"type": "baseline", "accuracy": 95.22, "num_shots": 8, "candidate_pool_size": 30, "slm_accuracy": 91.76},
