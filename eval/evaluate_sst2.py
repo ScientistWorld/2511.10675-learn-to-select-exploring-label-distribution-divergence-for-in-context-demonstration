@@ -96,6 +96,7 @@ def selection_duplicate_rate(rows: list[dict]) -> float:
 
 
 def score_rows(rows: list[dict], metadata: dict) -> dict[str, float]:
+    auxiliary_accuracy = metadata.get("auxiliary_validation_accuracy", metadata.get("slm_validation_accuracy", 0.0))
     return {
         "accuracy": accuracy(rows),
         "balanced_accuracy": balanced_accuracy(rows),
@@ -104,7 +105,7 @@ def score_rows(rows: list[dict], metadata: dict) -> dict[str, float]:
         "mean_selected_count": mean_selected_count(rows),
         "selection_duplicate_rate": selection_duplicate_rate(rows),
         "candidate_pool_size": float(metadata["candidate_pool_size"]),
-        "slm_accuracy": float(metadata["slm_validation_accuracy"] * 100.0),
+        "slm_accuracy": float(auxiliary_accuracy * 100.0),
     }
 
 
