@@ -22,10 +22,10 @@ DEFAULT_OUTPUT_DIR = Path("outputs/sst2_core")
 DEFAULT_SCORES_PATH = Path("scoring/scores_test.json")
 DEFAULT_TRAIN_SCORES_PATH = Path("scoring/scores_train.json")
 DEFAULT_LABELS_PATH = Path("data/downloads/glue_sst2/validation.parquet")
-VISIBLE_SPLIT_SALT = "researchgym-sst2-visible-v2"
-HELDOUT_SPLIT_SALT = "researchgym-sst2-heldout-v2"
-VISIBLE_BUCKETS = 102
-HELDOUT_BUCKETS = 170
+VISIBLE_SPLIT_SALT = "researchgym-sst2-visible-v3-235"
+HELDOUT_SPLIT_SALT = "researchgym-sst2-heldout-v3-50"
+VISIBLE_BUCKETS = 128
+HELDOUT_BUCKETS = 208
 KNOWN_METHOD_NAMES = {
     "random": "random",
     "topk": "topk",
