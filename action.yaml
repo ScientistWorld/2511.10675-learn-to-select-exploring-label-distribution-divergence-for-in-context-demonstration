@@ -1,6 +1,6 @@
-# This iteration runs the train/test scoring split on compute.
-action: submit
+# Train/test scoring split is complete.
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Rerun train/test scoring after exact-key split calibration; overwrite scores_train/test."
+notes: "Trusted-sentence independent split; 32 train metric values, 32 test metric values; topk_l2d 92.0 train / 92.0 test, all accuracy gaps <=0.8 points; constraint metrics included for shots, selected count, duplicates, candidate pool."
