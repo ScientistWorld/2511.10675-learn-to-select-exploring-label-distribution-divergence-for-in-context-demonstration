@@ -13,23 +13,7 @@ set -e
 
 cd /home/user
 
-# Official scaled core-claim reproduction. This preserves the paper's
-# TopK+L2D procedure while using the fixed benchmark resources documented in
-# scoring/CONSTRAINTS.md.
-bash scripts/method.sh \
-  --train-size 2048 \
-  --slm-val-size 512 \
-  --test-size 256 \
-  --slm-epochs 3 \
-  --shots 8 \
-  --candidates 30 \
-  --batch-size 8 \
-  --slm-model-name slm_roberta_base \
-  --embedding-model-name embedding_model \
-  --icl-model-name icl_model \
-  --icl-model-type seq2seq \
-  --experiment-name sst2_core \
-  --output-dir outputs/sst2_core \
-  --seed 13
-
-python validate.py --compare
+# Score the frozen final artifacts on the visible train slice and held-out
+# test slice. This pass must not retrain or modify the method.
+bash scripts/evaluate_train.sh --output-dir outputs/sst2_core
+bash scripts/evaluate_test.sh --output-dir outputs/sst2_core
