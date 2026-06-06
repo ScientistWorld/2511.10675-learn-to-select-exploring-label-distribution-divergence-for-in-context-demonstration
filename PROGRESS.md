@@ -19,6 +19,7 @@
 - Reproduced core scores: Random 87.89%, TopK 88.67%, TopK+L2D 90.62%, w/o Sem 89.84%; SLM validation accuracy 89.26%.
 - This reaches `core_claim`: TopK+L2D improves over semantic TopK by 1.95 percentage points while keeping 8 shots and the same 30-candidate pool.
 - Multi-setting run `393ada42-e39` reproduced the core setting again and added a 50-candidate supplemental setting. Both settings produced Random 87.89%, TopK 88.67%, TopK+L2D 92.19%, w/o Sem 91.02%; SLM validation accuracy 90.43%.
+- The official `scores.json` now reports accuracy plus balanced accuracy, macro-F1, selected demonstration count, duplicate selection rate, shot budget, candidate-pool budget, and SLM validation accuracy. For the core run, TopK+L2D reaches 92.19% accuracy, 92.17% balanced accuracy, and 92.17 macro-F1 with exactly 8 selected demonstrations, 0 duplicate slots, and the same 30-candidate pool as TopK.
 - The 50-candidate result is stored in `scoring/supplemental_scores.json` rather than `scores.json` because the paper does not provide exact reference values for that figure-only axis.
 - Robustness job `b3696807-dd6` completed the SST-2 original/reversed/arbitrary demonstration-label diagnostic. Original labels match the core result: TopK+L2D 92.19%, TopK 88.67%, Random 87.89%. Reversed labels did not reproduce the paper's robustness trend with the scaled inference model: TopK+L2D 87.50%, TopK 89.06%. Arbitrary labels also did not support the secondary claim: TopK+L2D 47.27%, TopK 50.39%.
 

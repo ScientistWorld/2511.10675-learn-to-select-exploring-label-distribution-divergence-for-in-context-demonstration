@@ -1,6 +1,6 @@
-# Train/test scoring split is complete.
+# Finalized core-claim reproduction and score contract.
 action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Audited download paths, made model snapshot fetches retry-safe, and tracked data/downloads/.gitkeep."
+notes: "TopK+L2D core SST-2 reproduction is complete; standard evaluator now writes all official benefit and constraint metrics and validate.py --compare passes."
