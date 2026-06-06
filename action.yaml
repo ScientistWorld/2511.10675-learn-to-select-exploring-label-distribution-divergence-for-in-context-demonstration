@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Run supplemental SST-2 TopK+L2D setting with RoBERTa-base label distributions, gte-base retrieval, and Qwen2.5-0.5B-Instruct ICL to push beyond the validated core claim."
+notes: "Final verification passed: core-claim gym is usable, with artifact-only evaluation and corrected reproduction scripts."

@@ -20,6 +20,7 @@ uv pip install --system \
   "torch==2.5.1" \
   "transformers==4.46.3" \
   "accelerate==1.1.1" \
+  "huggingface-hub==0.26.5" \
   "pandas==2.2.3" \
   "pyarrow==18.1.0" \
   "scikit-learn==1.5.2" \
