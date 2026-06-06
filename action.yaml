@@ -1,6 +1,5 @@
-# Final verification complete.
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Verified core-claim gym readiness; cleaned method-agnostic docs, made auxiliary diagnostic metadata optional, and validate.py --compare passes."
+notes: "Run supplemental SST-2 TopK+L2D setting with RoBERTa-base label distributions, gte-base retrieval, and Qwen2.5-0.5B-Instruct ICL to push beyond the validated core claim."

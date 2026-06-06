@@ -26,7 +26,7 @@
 ## Remaining
 
 - `scores.json` is limited to reference-backed `sst2_core`; supplemental diagnostics remain documented outside the official target contract.
-- A supplemental job is configured to test the same SST-2 pipeline with the paper-family `Qwen/Qwen2.5-0.5B-Instruct` inference model and `Alibaba-NLP/gte-base-en-v1.5` retriever, writing to `scoring/qwen_gte_scores.json`.
+- A supplemental job is being submitted to test the same SST-2 pipeline with the paper-family `Qwen/Qwen2.5-0.5B-Instruct` inference model and `Alibaba-NLP/gte-base-en-v1.5` retriever, writing to `scoring/qwen_gte_scores.json`.
 - Higher milestones would require adding more paper datasets, stronger inference models, or model-scale analyses.
 
 ## Issues
