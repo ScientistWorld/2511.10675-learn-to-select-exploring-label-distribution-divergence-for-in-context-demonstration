@@ -69,13 +69,12 @@ def main() -> None:
     models_dir.mkdir(exist_ok=True)
     for name, repo_id in ASSETS.items():
         local_dir = models_dir / name
-        if not local_dir.exists():
-            snapshot_download(
-                repo_id=repo_id,
-                local_dir=str(local_dir),
-                local_dir_use_symlinks=False,
-                allow_patterns=BASE_MODEL_ALLOW_PATTERNS + MODEL_WEIGHT_PATTERNS[name],
-            )
+        snapshot_download(
+            repo_id=repo_id,
+            local_dir=str(local_dir),
+            local_dir_use_symlinks=False,
+            allow_patterns=BASE_MODEL_ALLOW_PATTERNS + MODEL_WEIGHT_PATTERNS[name],
+        )
         if name in CUSTOM_CODE_ASSETS:
             snapshot_download(
                 repo_id=CUSTOM_CODE_ASSETS[name],
