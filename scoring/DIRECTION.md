@@ -10,7 +10,7 @@ The paper's contribution is a select-and-rerank strategy that uses information a
 
 ## Approach Scope
 
-Valid improvements should still output selected in-context examples from the provided training pool for each test input. Agents may change retrieval representations, scoring functions, calibration, auxiliary estimators, weighting, ordering, or candidate reranking as long as the final system remains a demonstration selector for the same prompt-based classification setting.
+Valid improvements should still output selected in-context examples from the provided training pool for each test input. Agents may change retrieval representations, scoring functions, calibration, auxiliary-estimator use, weighting, ordering, or candidate reranking as long as the final system remains a label-aware demonstration selector for the same prompt-based classification setting.
 
 ## Out of Bounds
 
@@ -18,3 +18,4 @@ Valid improvements should still output selected in-context examples from the pro
 - Increasing the inference language model size to improve accuracy.
 - Adding external labeled data or extra test-time annotation.
 - Using more than the fixed number of demonstrations or candidate examples for `sst2_core`.
+- Solving SST-2 with a standalone classifier and writing its predictions in the expected artifact format.

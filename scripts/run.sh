@@ -13,7 +13,10 @@ set -e
 
 cd /home/user
 
-python method/run_l2d_sst2.py \
+# Official scaled core-claim reproduction. This preserves the paper's
+# TopK+L2D procedure while using the fixed benchmark resources documented in
+# scoring/CONSTRAINTS.md.
+bash scripts/method.sh \
   --train-size 2048 \
   --slm-val-size 512 \
   --test-size 256 \
@@ -22,15 +25,11 @@ python method/run_l2d_sst2.py \
   --candidates 30 \
   --batch-size 8 \
   --slm-model-name slm_roberta_base \
-  --embedding-model-name embedding_gte_model \
-  --icl-model-name icl_qwen_0_5b \
-  --icl-model-type causal \
-  --experiment-name sst2_qwen_gte_0_5b \
-  --output-dir outputs/sst2_qwen_gte_0_5b \
+  --embedding-model-name embedding_model \
+  --icl-model-name icl_model \
+  --icl-model-type seq2seq \
+  --experiment-name sst2_core \
+  --output-dir outputs/sst2_core \
   --seed 13
-
-bash scripts/evaluate.sh \
-  --output-dir outputs/sst2_qwen_gte_0_5b \
-  --scores scoring/qwen_gte_scores.json
 
 python validate.py --compare

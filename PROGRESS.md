@@ -38,6 +38,10 @@
 - `validate.py --compare` rejects unreferenced experiments in `scores.json`, so supplemental candidate-pool diagnostics are stored separately to keep the official score contract valid.
 - The noisy-label robustness diagnostic did not reproduce the paper's reversed/arbitrary-label secondary claim with `google/flan-t5-small`. This appears to be a scale/model-capability limitation rather than an evaluator failure because the original-label condition exactly matches the core artifacts and the job changed only demonstration label text.
 
+## Final Status
+
+The workspace is finalized at `core_claim`. The official benchmark and reusable gym contract are `sst2_core` in `scoring/scores.json`; supplemental files document additional diagnostics but are not part of the validated score contract.
+
 ## Deviations from Paper
 
 - The paper uses Qwen2.5-7B-Instruct as the primary ICL model; this scaled reproduction uses `google/flan-t5-small` for the first smoke run to fit the available budget while preserving the ICL demonstration-selection procedure.
