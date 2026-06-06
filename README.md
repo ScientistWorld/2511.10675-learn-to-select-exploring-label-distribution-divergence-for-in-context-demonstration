@@ -61,11 +61,11 @@ Higher accuracy is better. The evaluator also records balanced accuracy and macr
 
 ## Baselines and Targets
 
-The core benchmark is SST-2 binary sentiment classification under an 8-shot prompt budget. A method must select labeled examples from the provided training pool for each evaluated input, then produce prediction artifacts for the fixed prompt-based classifier. Reference values in `scoring/reference.json` include a simple random selector, a similarity-based selector, the reproduced paper method, and a component-removal variant for context. The scaled gym fixes the data subset, inference model, shot budget, and candidate-pool budget so improvements measure selector quality rather than resource scaling.
+The core benchmark is SST-2 binary sentiment classification under an 8-shot prompt budget. A method must select labeled examples from the provided training pool for each evaluated input, then produce prediction artifacts for the fixed prompt-based classifier. Reference values in `scoring/reference.json` include simple selector baselines and scored selector variants for context. The scaled gym fixes the data subset, inference model, shot budget, and candidate-pool budget so improvements measure selector quality rather than resource scaling.
 
 ## Evaluation Protocol
 
-Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `label`, `prediction`, and `selected_indices` fields. Each evaluated output directory must also contain `metadata.json` with `experiment`, `shots`, and `candidate_pool_size` fields. An optional `auxiliary_validation_accuracy` field may be reported for diagnostics; the legacy reproduced artifacts use the equivalent key `slm_validation_accuracy`. `scripts/evaluate.sh` reads those artifacts and writes `scoring/scores.json`; it does not import or run solution code. The reproduced run uses a fixed random seed and a scaled subset of SST-2 validation for tractability.
+Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `label`, `prediction`, and `selected_indices` fields. Each evaluated output directory must also contain `metadata.json` with `experiment`, `shots`, and `candidate_pool_size` fields. An optional auxiliary validation accuracy field may be reported for diagnostics. `scripts/evaluate.sh` reads those artifacts and writes `scoring/scores.json`; it does not import or run solution code. The reproduced run uses a fixed random seed and a scaled subset of SST-2 validation for tractability.
 
 ---
 
@@ -262,6 +262,26 @@ Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `lab
 - Implemented the paper's TopK+L2D computational pipeline for a scaled SST-2 setting: semantic TopK retrieval, fine-tuned BERT-like label distribution estimation, JS-divergence reranking, and 8-shot ICL classification.
 - Completed GPU runs showing TopK+L2D improves over vanilla TopK under the same 8-shot and 30-candidate constraints.
 - Packaged independent evaluation in `eval/` and validated the official score contract with `python validate.py --compare`.
+
+</details>
+
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 9 total (7 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 08:46] - core_claim
+- Implemented the paper's TopK+L2D computational pipeline for a scaled SST-2 setting: semantic TopK retrieval, fine-tuned BERT-like label distribution estimation, JS-divergence reranking, and 8-shot ICL classification.
+- Completed GPU runs showing TopK+L2D improves over vanilla TopK under the same 8-shot and 30-candidate constraints.
+- Packaged independent evaluation in `eval/` and validated the official score contract with `python validate.py --compare`.
+
+### [2026-06-06 22:17] - core_claim
+- Final verification found the core milestone justified.
+- Confirmed `validate.py --compare` passes, download URLs resolve, and the official evaluator reads artifacts without importing method code.
+- Cleaned method-agnostic evaluation wording and restored the end-to-end reproduction script to the validated `sst2_core` target.
 
 </details>
 
