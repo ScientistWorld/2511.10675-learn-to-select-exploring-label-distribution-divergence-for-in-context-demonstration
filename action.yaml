@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Trusted-sentence independent split; 32 train metric values, 32 test metric values; topk_l2d 92.0 train / 92.0 test, all accuracy gaps <=0.8 points; constraint metrics included for shots, selected count, duplicates, candidate pool."
+notes: "Audited download paths, made model snapshot fetches retry-safe, and tracked data/downloads/.gitkeep."

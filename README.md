@@ -235,6 +235,21 @@ Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `lab
 
 </details>
 
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 9 total (7 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 08:46] - core_claim
+- Implemented the paper's TopK+L2D computational pipeline for a scaled SST-2 setting: semantic TopK retrieval, fine-tuned BERT-like label distribution estimation, JS-divergence reranking, and 8-shot ICL classification.
+- Completed GPU runs showing TopK+L2D improves over vanilla TopK under the same 8-shot and 30-candidate constraints.
+- Packaged independent evaluation in `eval/` and validated the official score contract with `python validate.py --compare`.
+
+</details>
+
 
 ---
 
