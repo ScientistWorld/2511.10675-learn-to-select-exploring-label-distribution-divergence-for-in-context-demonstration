@@ -6,6 +6,8 @@
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Mean per-class recall on SST-2, included to catch sentiment-label shortcuts that inflate overall accuracy."},
+        "macro_f1": {"higher_is_better": true, "coefficient": 0.3, "description": "Unweighted mean F1 across sentiment labels, included to reward methods that maintain precision and recall for both classes."},
         "num_shots": {"higher_is_better": false, "coefficient": -0.2},
         "candidate_pool_size": {"higher_is_better": false, "coefficient": -0.1},
         "slm_accuracy": {"higher_is_better": true, "coefficient": 0.2}
