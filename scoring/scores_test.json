@@ -7,9 +7,9 @@
       "slice": "test",
       "results": {
         "l2d_wo_sem": {
-          "accuracy": 96.5909090909091,
-          "balanced_accuracy": 96.61498708010336,
-          "macro_f1": 96.59046881053855,
+          "accuracy": 89.47368421052632,
+          "balanced_accuracy": 89.57219251336899,
+          "macro_f1": 89.44444444444444,
           "num_shots": 8.0,
           "mean_selected_count": 8.0,
           "selection_duplicate_rate": 0.0,
@@ -17,9 +17,9 @@
           "slm_accuracy": 90.4296875
         },
         "random": {
-          "accuracy": 94.31818181818181,
-          "balanced_accuracy": 94.39276485788113,
-          "macro_f1": 94.31744801756426,
+          "accuracy": 84.21052631578948,
+          "balanced_accuracy": 84.35828877005346,
+          "macro_f1": 84.18248418248419,
           "num_shots": 8.0,
           "mean_selected_count": 8.0,
           "selection_duplicate_rate": 0.0,
@@ -27,9 +27,9 @@
           "slm_accuracy": 90.4296875
         },
         "topk": {
-          "accuracy": 95.45454545454545,
-          "balanced_accuracy": 95.50387596899225,
-          "macro_f1": 95.45454545454545,
+          "accuracy": 88.42105263157895,
+          "balanced_accuracy": 88.27985739750446,
+          "macro_f1": 88.33835509429751,
           "num_shots": 8.0,
           "mean_selected_count": 8.0,
           "selection_duplicate_rate": 0.0,
@@ -37,9 +37,9 @@
           "slm_accuracy": 90.4296875
         },
         "topk_l2d": {
-          "accuracy": 98.86363636363636,
-          "balanced_accuracy": 98.83720930232558,
-          "macro_f1": 98.86231415643181,
+          "accuracy": 91.57894736842105,
+          "balanced_accuracy": 91.53297682709447,
+          "macro_f1": 91.53297682709447,
           "num_shots": 8.0,
           "mean_selected_count": 8.0,
           "selection_duplicate_rate": 0.0,
