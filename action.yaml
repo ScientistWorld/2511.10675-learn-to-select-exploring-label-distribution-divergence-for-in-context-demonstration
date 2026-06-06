@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Rerun train/test scoring after calibrated trusted-sentence split update; overwrite scores_train/test."
+notes: "Rerun train/test scoring after exact-key split calibration; overwrite scores_train/test."
