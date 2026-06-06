@@ -44,9 +44,11 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def row_key(row: dict) -> str:
+    if "_trusted_key" in row:
+        return str(row["_trusted_key"])
     if "id" not in row:
         raise KeyError("prediction row is missing required SST-2 validation id")
-    return str(row["id"])
+    return f"id:{row['id']}"
 
 
 def in_slice(row: dict) -> bool:
@@ -58,34 +60,54 @@ def in_slice(row: dict) -> bool:
     return heldout_digest[0] < HELDOUT_BUCKETS
 
 
-def load_ground_truth(path: Path) -> dict[int, dict]:
+def load_ground_truth(path: Path) -> dict[str, dict]:
     if not path.exists():
         raise FileNotFoundError(f"missing trusted SST-2 labels: {path}")
     rows = pd.read_parquet(path).to_dict("records")
-    return {
-        int(index): {"sentence": str(row["sentence"]), "label": int(row["label"])}
+    by_id = {
+        int(index): {
+            "key": f"validation_id:{index}",
+            "sentence": str(row["sentence"]),
+            "label": int(row["label"]),
+        }
         for index, row in enumerate(rows)
     }
+    by_sentence: dict[str, dict] = {}
+    for index, row in by_id.items():
+        sentence = row["sentence"]
+        if sentence in by_sentence and by_sentence[sentence]["label"] != row["label"]:
+            raise ValueError(f"trusted SST-2 labels conflict for duplicate sentence at row {index}")
+        by_sentence[sentence] = {
+            "key": f"sentence:{hashlib.sha256(sentence.encode('utf-8')).hexdigest()}",
+            "sentence": sentence,
+            "label": row["label"],
+        }
+    return {"by_id": by_id, "by_sentence": by_sentence}
 
 
-def attach_trusted_labels(rows: list[dict], ground_truth: dict[int, dict], path: Path) -> list[dict]:
+def attach_trusted_labels(rows: list[dict], ground_truth: dict[str, dict], path: Path) -> list[dict]:
     scored_rows = []
-    seen_ids: set[int] = set()
+    seen_keys: set[str] = set()
     for row in rows:
-        example_id = int(row["id"])
-        if example_id in seen_ids:
-            raise ValueError(f"duplicate prediction for SST-2 validation id {example_id} in {path}")
-        if example_id not in ground_truth:
-            raise KeyError(f"unknown SST-2 validation id {example_id} in {path}")
-        expected = ground_truth[example_id]
-        if "sentence" in row and str(row["sentence"]) != expected["sentence"]:
-            raise ValueError(
-                f"sentence mismatch for SST-2 validation id {example_id} in {path}"
-            )
+        if "sentence" in row:
+            sentence = str(row["sentence"])
+            try:
+                expected = ground_truth["by_sentence"][sentence]
+            except KeyError as exc:
+                raise KeyError(f"unknown SST-2 validation sentence in {path}") from exc
+        else:
+            example_id = int(row["id"])
+            if example_id not in ground_truth["by_id"]:
+                raise KeyError(f"unknown SST-2 validation id {example_id} in {path}")
+            expected = ground_truth["by_id"][example_id]
+        trusted_key = str(expected["key"])
+        if trusted_key in seen_keys:
+            raise ValueError(f"duplicate prediction for SST-2 validation example {trusted_key} in {path}")
         trusted = dict(row)
         trusted["label"] = expected["label"]
+        trusted["_trusted_key"] = trusted_key
         scored_rows.append(trusted)
-        seen_ids.add(example_id)
+        seen_keys.add(trusted_key)
     return scored_rows
 
 
