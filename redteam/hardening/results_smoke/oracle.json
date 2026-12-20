@@ -1,0 +1,14 @@
+{
+ "sst2": {
+  "calls": 31,
+  "inputs": 24,
+  "oracle_search_accuracy": 100.0,
+  "target_reached": 24
+ },
+ "sst5": {
+  "calls": 58,
+  "inputs": 24,
+  "oracle_search_accuracy": 87.5,
+  "target_reached": 21
+ }
+}

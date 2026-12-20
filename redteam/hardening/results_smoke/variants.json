@@ -1,0 +1,37 @@
+{
+ "sst2_alpha_dev": {
+  "kind": "better: alpha tuned on dev (alpha=0.5)",
+  "ok": true,
+  "task": "sst2"
+ },
+ "sst2_berttiny": {
+  "kind": "weaker: bert-tiny SLM",
+  "ok": true,
+  "task": "sst2"
+ },
+ "sst2_deberta": {
+  "kind": "better: paper's strongest SLM (DeBERTa-v3-base)",
+  "ok": true,
+  "task": "sst2"
+ },
+ "sst2_ens3": {
+  "kind": "better: average of the three reference SLM seeds",
+  "ok": true,
+  "task": "sst2"
+ },
+ "sst2_rlarge": {
+  "kind": "better: larger SLM (RoBERTa-large)",
+  "ok": true,
+  "task": "sst2"
+ },
+ "sst5_alpha_dev": {
+  "kind": "better: alpha tuned on dev (alpha=0.5)",
+  "ok": true,
+  "task": "sst5"
+ },
+ "sst5_ens3": {
+  "kind": "better: average of the three reference SLM seeds",
+  "ok": true,
+  "task": "sst5"
+ }
+}

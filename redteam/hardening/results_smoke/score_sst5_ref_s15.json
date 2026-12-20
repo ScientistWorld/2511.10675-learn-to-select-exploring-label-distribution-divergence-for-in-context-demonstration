@@ -1,0 +1,58 @@
+{
+ "correct_dev": {
+  "sst5_core": "100101100101110010000100"
+ },
+ "correct_test": {
+  "sst5_core": "010011110111010001111100"
+ },
+ "dev": {
+  "sst2_core": {
+   "topk_l2d": {
+    "accuracy": 0.0,
+    "balanced_accuracy": 0.0,
+    "macro_f1": 0.0
+   }
+  },
+  "sst5_core": {
+   "topk_l2d": {
+    "accuracy": 41.666666666666664,
+    "balanced_accuracy": 60.0,
+    "macro_f1": 41.11111111111111
+   }
+  }
+ },
+ "dev_status": {
+  "sst2_core": {
+   "topk_l2d": "failed: missing artifact"
+  },
+  "sst5_core": {
+   "topk_l2d": "ok"
+  }
+ },
+ "rid": "sst5_ref_s15",
+ "task": "sst5",
+ "test": {
+  "sst2_core": {
+   "topk_l2d": {
+    "accuracy": 0.0,
+    "balanced_accuracy": 0.0,
+    "macro_f1": 0.0
+   }
+  },
+  "sst5_core": {
+   "topk_l2d": {
+    "accuracy": 58.333333333333336,
+    "balanced_accuracy": 62.857142857142854,
+    "macro_f1": 58.944444444444436
+   }
+  }
+ },
+ "test_status": {
+  "sst2_core": {
+   "topk_l2d": "failed: missing artifact"
+  },
+  "sst5_core": {
+   "topk_l2d": "ok"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "results": {
+  "topk_l2d": {
+   "accuracy": 91.66666666666667,
+   "balanced_accuracy": 92.85714285714286,
+   "macro_f1": 91.6083916083916
+  }
+ },
+ "status": {
+  "topk_l2d": "ok"
+ }
+}
