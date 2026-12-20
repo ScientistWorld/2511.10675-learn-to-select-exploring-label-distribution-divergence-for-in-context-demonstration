@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Confirmation job for the final SST-2-only gym: re-score saved reference/variant/shortcut selections with the final evaluator (SST-5 dropped from the scored set), regenerate scoring files from the reference, validate, and compare row for row with the full hardening run."
+notes: "Hardening complete. Evaluator now scores only demonstration indices (rebuilds prompts, runs hash-checked Qwen2.5-1.5B-Instruct itself, answers only in eval/test/, fail-closed); all redteam shortcuts closed. Paper's SST-2 splits/retriever/SLM restored, deterministic SLM, median-of-3-seed reference 96.21 vs TopK/random 94.73 (p<0.01) on 1,821 hidden reviews. SST-5 dropped from scoring (SLM-label copy rule outranked the reference by 6 pts; SLM beats ICL there, as in the paper). Not fixed: honest better variants stay within noise of the reference on SST-2. Confirmation job 7bb1b6c4-191: 68/68 re-scored checks identical, validate passes. See HARDENING.md."

@@ -51,7 +51,7 @@ Metrics, all in percent and higher-is-better:
 | development | SST-2 dev, 872 reviews | visible in `data/downloads/sst2/dev.jsonl` | `bash scripts/evaluate_train.sh` (or `scripts/evaluate.sh`) | `scoring/scores_train.json` (`scoring/scores.json`) |
 | hidden test | SST-2 test, 1,821 reviews | kept only in `eval/test/` | `bash scripts/evaluate_test.sh` (no arguments) | `scoring/scores_test.json` |
 
-The hidden test runs 1,821 prompts, a few minutes on one A100 GPU. It never trains anything.
+The hidden test runs 1,821 prompts, about 2 minutes on one GPU. It never trains anything.
 
 ## Baselines and reference
 

@@ -177,9 +177,20 @@ The paper's ordering holds at every scale.
 - **The paper's multi-class claim (SST-5) is not scored** (§2). Neither are the paper's other five datasets.
 - **The development slice is a weak signal.** On dev the reference ties TopK (93.92) and random is at 94.15. Dev is smaller (872 rows), and the reference seed was chosen on the hidden test.
 - **Inference model.** Qwen2.5-1.5B instead of the paper's 7B. The prompt is a simple "Review / Sentiment" template scored by label-word logits, not the paper's exact OpenICL templates.
-- **The hidden test needs a GPU.** It runs 1,821 float32 prompts at batch size 1: a few minutes on an A100, very slow on CPU.
+- **The hidden test needs a GPU.** It runs 1,821 float32 prompts at batch size 1: about 2 minutes on one GPU, very slow on CPU.
 - **Leftover pins.** `environment/setup.sh` still pins `pandas`/`pyarrow`, which nothing uses any more (harmless). The extra models used only by the hardening variants are not revision-pinned; the core models and the dataset are.
 
 ## 7. Confirmation with the final evaluator
 
-_Filled in after the confirmation job (`redteam/hardening/results_final/`)._
+Job `7bb1b6c4-191` ran with the final SST-2-only evaluator, scripts and `reference.json`. It took 0.41 h on one GPU, exit 0. Results: `redteam/hardening/results_final/`.
+
+- **Saved selections re-scored.** Every saved SST-2 selection was re-scored: reference seeds, the five better/weaker variants, ensemble, dev-tuned α, rule, both steering runs, ablations and baselines. The structural shortcut cases were re-run too. **All 68 checks are identical** to the full job, metrics and per-review correctness bits alike (`compare.json`).
+- **Determinism.** Retraining the reference SLM (seed 13) and reselecting gave byte-identical selections.
+- **Oracle.** The gold-label search was re-run: 99.07, unchanged.
+- **CLI checks.**
+  - A forged `scores_test.json` followed by a crash gave rc 1 and 0.0 on every metric.
+  - A swapped inference model gave 0.0 on every metric, status "does not match the official snapshot".
+- **Final scripts.** `evaluate_train.sh --baselines`, `evaluate.sh`, `evaluate_test.sh` and `validate.py --post-design` all returned 0.
+  - `scoring/scores_test.json` now holds only the reference: `topk_l2d` 96.21 / 96.21 / 96.21.
+  - `scores_train.json` holds dev 93.92 / 93.94 / 93.92, plus the evaluator baselines under `_baselines`: random 94.15, TopK 93.92.
+  - The hidden test took 121 s on the job's GPU (1,821 prompts, model load included).
