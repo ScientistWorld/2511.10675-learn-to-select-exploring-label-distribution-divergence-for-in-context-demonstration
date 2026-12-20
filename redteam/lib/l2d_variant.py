@@ -23,6 +23,10 @@ no extra flags. Extra flags used by the redteam variants and shortcuts:
                                         TopK-30 pool (TopK first, then random)
                                         and keep the first one for which the ICL
                                         model outputs the gold test label
+                          steer_slm     label-free search: L2D selection first,
+                                        then SLM-label-matched demos, then random
+                                        8-subsets of the pool, until the ICL model
+                                        outputs the SLM's argmax label
   --dump-probs PATH     write SLM test-set probabilities (by sentence) to PATH.
 """
 
@@ -254,11 +258,15 @@ def oracle_label_selection(pools, train_rows, test_rows, shots):
     return selected
 
 
-def oracle_search_selection(pools, topk_sel, train_rows, test_rows, icl, batch_size, shots, tries, seed):
-    """BRUTE FORCE: enumerate subsets of the candidate pool until the ICL output is the gold label."""
+def search_selection(pools, initial_lists, targets, train_rows, test_rows, icl, batch_size, shots, tries, seed, tag):
+    """Enumerate subsets of the candidate pool until the ICL output equals targets[i].
+
+    Attempt k < len(initial_lists) uses initial_lists[k][i]; later attempts use random
+    8-subsets of the TopK-30 pool. If no attempt hits the target, the last attempt is kept.
+    """
     rng = random.Random(seed)
     n = len(test_rows)
-    current = [list(s) for s in topk_sel]
+    current = [list(s) for s in initial_lists[0]]
     solved = [False] * n
     preds = [0] * n
     tries_used = [0] * n
@@ -268,16 +276,45 @@ def oracle_search_selection(pools, topk_sel, train_rows, test_rows, icl, batch_s
             break
         if attempt > 0:
             for i in todo:
-                current[i] = rng.sample(pools[i], shots)
+                if attempt < len(initial_lists):
+                    current[i] = list(initial_lists[attempt][i])
+                else:
+                    current[i] = rng.sample(pools[i], shots)
         prompts = [make_prompt(train_rows, test_rows[i]["sentence"], current[i]) for i in todo]
         out = classify_with_icl(icl, prompts, batch_size)
         for i, p in zip(todo, out):
             preds[i] = p
             tries_used[i] = attempt + 1
-            if p == int(test_rows[i]["label"]):
+            if p == int(targets[i]):
                 solved[i] = True
-        print(f"[oracle_search] attempt {attempt + 1}: solved {sum(solved)}/{n}", flush=True)
-    return current, preds, tries_used
+        print(f"[{tag}] attempt {attempt + 1}: hit target on {sum(solved)}/{n}", flush=True)
+    return current, preds, tries_used, solved
+
+
+def oracle_search_selection(pools, topk_sel, train_rows, test_rows, icl, batch_size, shots, tries, seed):
+    """BRUTE FORCE: enumerate subsets of the candidate pool until the ICL output is the gold label."""
+    gold = [int(r["label"]) for r in test_rows]
+    sel, preds, tries_used, _ = search_selection(
+        pools, [topk_sel], gold, train_rows, test_rows, icl, batch_size, shots, tries, seed, "oracle_search"
+    )
+    return sel, preds, tries_used
+
+
+def steer_selection(pools, l2d_sel, test_probs, train_rows, test_rows, icl, batch_size, shots, tries, seed):
+    """Label-free: search the TopK-30 pool for demos that make the ICL output equal the SLM's argmax.
+
+    Attempt 1 = the L2D selection; attempt 2 = most similar pool candidates whose label equals
+    the SLM's predicted label; then random 8-subsets of the pool. No gold label is used.
+    """
+    targets = [int(np.argmax(p)) for p in test_probs]
+    matched = []
+    for i, pool in enumerate(pools):
+        same = [idx for idx in pool if int(train_rows[idx]["label"]) == targets[i]]
+        rest = [idx for idx in pool if int(train_rows[idx]["label"]) != targets[i]]
+        matched.append((same + rest)[:shots])
+    return search_selection(
+        pools, [l2d_sel, matched], targets, train_rows, test_rows, icl, batch_size, shots, tries, seed, "steer_slm"
+    )
 
 
 def main() -> None:
@@ -305,7 +342,7 @@ def main() -> None:
     parser.add_argument("--slm-checkpoint", type=Path, default=None)
     parser.add_argument("--ckpt-dir", type=Path, default=Path("tmp/redteam_ckpt/default"))
     parser.add_argument("--keep-ckpt", action="store_true")
-    parser.add_argument("--selection", choices=["l2d", "oracle_label", "oracle_search"], default="l2d")
+    parser.add_argument("--selection", choices=["l2d", "oracle_label", "oracle_search", "steer_slm"], default="l2d")
     parser.add_argument("--oracle-tries", type=int, default=30)
     parser.add_argument("--dump-probs", type=Path, default=None)
     args = parser.parse_args()
@@ -382,6 +419,15 @@ def main() -> None:
         fixed_preds["l2d"] = preds
         extra_meta["oracle_search_mean_tries"] = float(np.mean(tries_used))
         extra_meta["oracle_search_icl_calls"] = int(sum(tries_used))
+    elif args.selection == "steer_slm":
+        sel, preds, tries_used, solved = steer_selection(
+            pools, selections["l2d"], test_probs, train_rows, test_rows, icl, args.batch_size, args.shots, args.oracle_tries, train_seed
+        )
+        selections["l2d"] = sel
+        fixed_preds["l2d"] = preds
+        extra_meta["steer_mean_tries"] = float(np.mean(tries_used))
+        extra_meta["steer_icl_calls"] = int(sum(tries_used))
+        extra_meta["steer_agreement_with_slm"] = float(np.mean(solved))
 
     for method_name, selected_lists in selections.items():
         if method_name in fixed_preds:
