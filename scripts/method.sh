@@ -1,28 +1,20 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (TopK + L2D) for every task and write the selector
+# artifacts outputs/<task>_core/topk_l2d.jsonl, then score them on the
+# development split.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+#   bash scripts/method.sh            # reference configuration
+#   bash scripts/method.sh --alpha 0.4  # extra arguments go to method/run_l2d.py
 
 set -e
 
 cd /home/user
 
-OUTPUT_DIR="outputs/sst2_core"
-ARGS=("$@")
-while [ "$#" -gt 0 ]; do
-  case "$1" in
-    --output-dir)
-      OUTPUT_DIR="$2"
-      shift 2
-      ;;
-    *)
-      shift
-      ;;
-  esac
-done
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
 
-python method/run_l2d_sst2.py "${ARGS[@]}"
-bash scripts/evaluate.sh --output-dir "$OUTPUT_DIR" --scores scoring/scores.json
+for TASK in sst2 sst5; do
+  python method/run_l2d.py --task "$TASK" "$@"
+done
+bash scripts/evaluate.sh

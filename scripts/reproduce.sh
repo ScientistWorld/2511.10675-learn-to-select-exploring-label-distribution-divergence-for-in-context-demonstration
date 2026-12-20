@@ -1,16 +1,12 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the reference end to end (GPU recommended; about 30 minutes).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+#   1. evaluator-owned baseline selections (skipped when already present)
+#   2. TopK + L2D selection for SST-2 and SST-5 with the reference SLM seed
+#   3. development, standard and hidden-test scoring, then validation
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction for the validated core gym target.
+# SLM fine-tuning runs with deterministic kernels; the reference SLM seed of
+# each task is the median-scoring of seeds 13/14/15 (see HARDENING.md).
 
 set -e
 
@@ -20,23 +16,15 @@ export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 
-python method/run_l2d_sst2.py \
-  --experiment-name sst2_core \
-  --output-dir outputs/sst2_core \
-  --train-size 2048 \
-  --slm-val-size 512 \
-  --test-size 256 \
-  --slm-epochs 2.0 \
-  --shots 8 \
-  --candidates 30 \
-  --alpha 0.5 \
-  --batch-size 16 \
-  --slm-model-name slm_roberta_base \
-  --embedding-model-name embedding_model \
-  --icl-model-name icl_model \
-  --icl-model-type seq2seq
+[ -f eval/train/baselines/sst2_dev.json ] && [ -f eval/train/baselines/sst5_dev.json ] || python eval/train/build_baselines.py
+[ -f eval/test/baselines/sst2_test.json ] && [ -f eval/test/baselines/sst5_test.json ] || python eval/test/build_baselines.py
 
-bash scripts/evaluate.sh --output-dir outputs/sst2_core --scores scoring/scores.json
-bash scripts/evaluate_train.sh --output-dir outputs/sst2_core --scores scoring/scores_train.json
-bash scripts/evaluate_test.sh --output-dir outputs/sst2_core --scores scoring/scores_test.json
-python validate.py --compare
+SST2_SEED="${SST2_SEED:-13}"
+SST5_SEED="${SST5_SEED:-13}"
+python method/run_l2d.py --task sst2 --slm-seed "$SST2_SEED"
+python method/run_l2d.py --task sst5 --slm-seed "$SST5_SEED"
+
+bash scripts/evaluate_train.sh
+bash scripts/evaluate.sh
+bash scripts/evaluate_test.sh
+python validate.py --post-design
