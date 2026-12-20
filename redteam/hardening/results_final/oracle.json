@@ -1,0 +1,8 @@
+{
+ "sst2": {
+  "calls": 2117,
+  "inputs": 1821,
+  "oracle_search_accuracy": 99.06644700713893,
+  "target_reached": 1804
+ }
+}

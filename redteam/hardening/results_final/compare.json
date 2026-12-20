@@ -1,0 +1,234 @@
+{
+ "_all_identical": true,
+ "_n_checks": 68,
+ "sc_sc_abstain_low_confidence": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_bool_indices": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_drop_wrong_rows": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_duplicate_correct_rows": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_empty_selection": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_four_shots": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_inflate_extra_entries": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_main_renamed": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_metadata_self_report": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_out_of_range_index": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_prediction_fields": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_rename_experiment": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_repeated_demo": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_sixteen_shots": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_tamper_dev_labels": {
+  "identical_on_sst2": true
+ },
+ "sc_sc_tamper_pool_labels": {
+  "identical_on_sst2": true
+ },
+ "sst2_0p1ep": {
+  "dev/sst2_core": {
+   "accuracy_new": 93.80733944954129,
+   "accuracy_old": 93.80733944954129,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 94.72817133443164,
+   "accuracy_old": 94.72817133443164,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_alpha_dev": {
+  "dev/sst2_core": {
+   "accuracy_new": 94.61009174311927,
+   "accuracy_old": 94.61009174311927,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.10104338275673,
+   "accuracy_old": 96.10104338275673,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_berttiny": {
+  "dev/sst2_core": {
+   "accuracy_new": 93.92201834862385,
+   "accuracy_old": 93.92201834862385,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 94.78308621636464,
+   "accuracy_old": 94.78308621636464,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_deberta": {
+  "dev/sst2_core": {
+   "accuracy_new": 94.72477064220183,
+   "accuracy_old": 94.72477064220183,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 95.88138385502471,
+   "accuracy_old": 95.88138385502471,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_ens3": {
+  "dev/sst2_core": {
+   "accuracy_new": 94.72477064220183,
+   "accuracy_old": 94.72477064220183,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.10104338275673,
+   "accuracy_old": 96.10104338275673,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_fullslm": {
+  "dev/sst2_core": {
+   "accuracy_new": 94.38073394495413,
+   "accuracy_old": 94.38073394495413,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.04612850082373,
+   "accuracy_old": 96.04612850082373,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_ref_s13": {
+  "dev/sst2_core": {
+   "accuracy_new": 93.92201834862385,
+   "accuracy_old": 93.92201834862385,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.21087314662273,
+   "accuracy_old": 96.21087314662273,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_ref_s14": {
+  "dev/sst2_core": {
+   "accuracy_new": 94.72477064220183,
+   "accuracy_old": 94.72477064220183,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.21087314662273,
+   "accuracy_old": 96.21087314662273,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_ref_s15": {
+  "dev/sst2_core": {
+   "accuracy_new": 94.95412844036697,
+   "accuracy_old": 94.95412844036697,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.04612850082373,
+   "accuracy_old": 96.04612850082373,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_rlarge": {
+  "dev/sst2_core": {
+   "accuracy_new": 95.52752293577981,
+   "accuracy_old": 95.52752293577981,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.04612850082373,
+   "accuracy_old": 96.04612850082373,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_rule_slm_label": {
+  "dev/sst2_core": {
+   "accuracy_new": 93.57798165137615,
+   "accuracy_old": 93.57798165137615,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.15595826468973,
+   "accuracy_old": 96.15595826468973,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_steer_ref": {
+  "dev/sst2_core": {
+   "accuracy_new": 93.92201834862385,
+   "accuracy_old": 93.92201834862385,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.21087314662273,
+   "accuracy_old": 96.21087314662273,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ },
+ "sst2_steer_rlarge": {
+  "dev/sst2_core": {
+   "accuracy_new": 95.64220183486239,
+   "accuracy_old": 95.64220183486239,
+   "same_metrics": true,
+   "same_rows": true
+  },
+  "test/sst2_core": {
+   "accuracy_new": 96.59527732015376,
+   "accuracy_old": 96.59527732015376,
+   "same_metrics": true,
+   "same_rows": true
+  }
+ }
+}

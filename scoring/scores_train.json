@@ -31,32 +31,6 @@
           "macro_f1": 93.92201035530778
         }
       }
-    },
-    "sst5_core": {
-      "slice": "train",
-      "n_examples": 1101,
-      "results": {
-        "topk_l2d": {
-          "accuracy": 46.95731153496821,
-          "balanced_accuracy": 50.45668065677883,
-          "macro_f1": 45.887847523750686
-        }
-      },
-      "_status": {
-        "topk_l2d": "ok"
-      },
-      "_baselines": {
-        "random": {
-          "accuracy": 43.50590372388738,
-          "balanced_accuracy": 48.463390931667064,
-          "macro_f1": 43.16136605681468
-        },
-        "topk": {
-          "accuracy": 42.143505903723884,
-          "balanced_accuracy": 47.52816628725913,
-          "macro_f1": 41.21309567855958
-        }
-      }
     }
   }
 }

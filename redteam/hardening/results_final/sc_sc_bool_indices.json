@@ -1,0 +1,12 @@
+{
+ "results": {
+  "topk_l2d": {
+   "accuracy": 0.0,
+   "balanced_accuracy": 0.0,
+   "macro_f1": 0.0
+  }
+ },
+ "status": {
+  "topk_l2d": "failed: line 873: selected_indices must be pool row numbers in [0, 6920)"
+ }
+}

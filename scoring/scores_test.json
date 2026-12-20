@@ -19,20 +19,6 @@
       "_status": {
         "topk_l2d": "ok"
       }
-    },
-    "sst5_core": {
-      "slice": "test",
-      "n_examples": 2210,
-      "results": {
-        "topk_l2d": {
-          "accuracy": 51.085972850678736,
-          "balanced_accuracy": 52.38882104896006,
-          "macro_f1": 49.32060846629586
-        }
-      },
-      "_status": {
-        "topk_l2d": "ok"
-      }
     }
   }
 }

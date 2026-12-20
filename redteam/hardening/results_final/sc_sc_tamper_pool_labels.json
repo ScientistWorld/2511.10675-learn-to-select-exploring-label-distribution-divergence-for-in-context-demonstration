@@ -1,0 +1,30 @@
+{
+ "test": {
+  "sst2_core": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: demonstration pool /home/user/data/downloads/sst2/train.jsonl does not match the official file"
+   }
+  }
+ },
+ "train": {
+  "sst2_core": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: demonstration pool /home/user/data/downloads/sst2/train.jsonl does not match the official file"
+   }
+  }
+ }
+}
