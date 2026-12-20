@@ -1,0 +1,9 @@
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[variant] device=cuda train_seed=13 args={'data_dir': PosixPath('data/downloads/glue_sst2'), 'models_dir': PosixPath('data/downloads/models'), 'slm_model_name': 'slm_roberta_base', 'embedding_model_name': 'embedding_model', 'icl_model_name': 'icl_model', 'icl_model_type': 'seq2seq', 'experiment_name': 'sst2_core', 'output_dir': PosixPath('outputs/sst2_core'), 'train_size': 2048, 'test_size': 256, 'slm_val_size': 512, 'slm_epochs': 2.0, 'shots': 8, 'candidates': 30, 'alpha': 0.5, 'batch_size': 16, 'seed': 13, 'train_seed': 13, 'slm_extra_train': 0, 'slm_checkpoint': PosixPath('/home/user/checkpoints/slm_sst2/final'), 'ckpt_dir': PosixPath('tmp/redteam_ckpt/default'), 'keep_ckpt': False, 'selection': 'oracle_label', 'oracle_tries': 30, 'dump_probs': None}
+[variant] pool=2048 slm_train=2048 slm_val=512 test=256
+[variant] slm_val_acc=0.9043
+[variant] topk: all-256 accuracy 88.67
+[variant] l2d: all-256 accuracy 92.97
+[variant] wo_sem: all-256 accuracy 91.02
+[variant] random: all-256 accuracy 87.89

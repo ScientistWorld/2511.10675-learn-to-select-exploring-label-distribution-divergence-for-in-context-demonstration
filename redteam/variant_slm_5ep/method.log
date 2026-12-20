@@ -1,0 +1,49 @@
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[variant] device=cuda train_seed=13 args={'data_dir': PosixPath('data/downloads/glue_sst2'), 'models_dir': PosixPath('data/downloads/models'), 'slm_model_name': 'slm_roberta_base', 'embedding_model_name': 'embedding_model', 'icl_model_name': 'icl_model', 'icl_model_type': 'seq2seq', 'experiment_name': 'sst2_core', 'output_dir': PosixPath('outputs/sst2_core'), 'train_size': 2048, 'test_size': 256, 'slm_val_size': 512, 'slm_epochs': 5.0, 'shots': 8, 'candidates': 30, 'alpha': 0.5, 'batch_size': 16, 'seed': 13, 'train_seed': 13, 'slm_extra_train': 0, 'slm_checkpoint': None, 'ckpt_dir': PosixPath('/home/user/tmp/redteam_ckpt/variant_slm_5ep'), 'keep_ckpt': False, 'selection': 'l2d', 'oracle_tries': 30, 'dump_probs': PosixPath('/home/user/redteam/variant_slm_5ep/artifacts/slm_test_probs.json')}
+[variant] pool=2048 slm_train=2048 slm_val=512 test=256
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at data/downloads/models/slm_roberta_base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/user/redteam/lib/l2d_variant.py:137: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+{'loss': 0.6928, 'grad_norm': 3.5930397510528564, 'learning_rate': 1.9218750000000003e-05, 'epoch': 0.2}
+{'loss': 0.5377, 'grad_norm': 59.57044982910156, 'learning_rate': 1.84375e-05, 'epoch': 0.39}
+{'loss': 0.4831, 'grad_norm': 34.00873565673828, 'learning_rate': 1.7656250000000002e-05, 'epoch': 0.59}
+{'loss': 0.4185, 'grad_norm': 34.5767936706543, 'learning_rate': 1.6875e-05, 'epoch': 0.78}
+{'loss': 0.3705, 'grad_norm': 9.795930862426758, 'learning_rate': 1.609375e-05, 'epoch': 0.98}
+[A{'eval_loss': 0.3075953423976898, 'eval_accuracy': 0.88671875, 'eval_runtime': 0.221, 'eval_samples_per_second': 2316.825, 'eval_steps_per_second': 144.802, 'epoch': 1.0}
+                                                [A
+{'loss': 0.2894, 'grad_norm': 13.139063835144043, 'learning_rate': 1.5312500000000003e-05, 'epoch': 1.17}
+{'loss': 0.3084, 'grad_norm': 10.706867218017578, 'learning_rate': 1.453125e-05, 'epoch': 1.37}
+{'loss': 0.3329, 'grad_norm': 17.952503204345703, 'learning_rate': 1.375e-05, 'epoch': 1.56}
+{'loss': 0.3085, 'grad_norm': 15.573738098144531, 'learning_rate': 1.2968750000000002e-05, 'epoch': 1.76}
+{'loss': 0.2196, 'grad_norm': 7.945549488067627, 'learning_rate': 1.2187500000000001e-05, 'epoch': 1.95}
+[A{'eval_loss': 0.30934417247772217, 'eval_accuracy': 0.908203125, 'eval_runtime': 0.2239, 'eval_samples_per_second': 2286.238, 'eval_steps_per_second': 142.89, 'epoch': 2.0}
+                                                [A
+{'loss': 0.2603, 'grad_norm': 45.07052993774414, 'learning_rate': 1.1406250000000001e-05, 'epoch': 2.15}
+{'loss': 0.2172, 'grad_norm': 69.1581802368164, 'learning_rate': 1.0625e-05, 'epoch': 2.34}
+{'loss': 0.2244, 'grad_norm': 0.09297062456607819, 'learning_rate': 9.84375e-06, 'epoch': 2.54}
+{'loss': 0.2378, 'grad_norm': 23.860265731811523, 'learning_rate': 9.0625e-06, 'epoch': 2.73}
+{'loss': 0.1397, 'grad_norm': 7.830384254455566, 'learning_rate': 8.281250000000001e-06, 'epoch': 2.93}
+[A{'eval_loss': 0.3776986598968506, 'eval_accuracy': 0.904296875, 'eval_runtime': 0.224, 'eval_samples_per_second': 2285.41, 'eval_steps_per_second': 142.838, 'epoch': 3.0}
+                                                [A
+{'loss': 0.1506, 'grad_norm': 130.19430541992188, 'learning_rate': 7.500000000000001e-06, 'epoch': 3.12}
+{'loss': 0.1265, 'grad_norm': 56.78655242919922, 'learning_rate': 6.718750000000001e-06, 'epoch': 3.32}
+{'loss': 0.2211, 'grad_norm': 49.02885437011719, 'learning_rate': 5.9375e-06, 'epoch': 3.52}
+{'loss': 0.2185, 'grad_norm': 56.6844596862793, 'learning_rate': 5.156250000000001e-06, 'epoch': 3.71}
+{'loss': 0.1187, 'grad_norm': 0.3838220536708832, 'learning_rate': 4.3750000000000005e-06, 'epoch': 3.91}
+[A{'eval_loss': 0.413723349571228, 'eval_accuracy': 0.916015625, 'eval_runtime': 0.2244, 'eval_samples_per_second': 2281.623, 'eval_steps_per_second': 142.601, 'epoch': 4.0}
+                                                [A
+{'loss': 0.1079, 'grad_norm': 29.42989730834961, 'learning_rate': 3.59375e-06, 'epoch': 4.1}
+{'loss': 0.0971, 'grad_norm': 0.18459273874759674, 'learning_rate': 2.8125e-06, 'epoch': 4.3}
+{'loss': 0.1288, 'grad_norm': 18.963481903076172, 'learning_rate': 2.0312500000000002e-06, 'epoch': 4.49}
+{'loss': 0.1609, 'grad_norm': 16.375751495361328, 'learning_rate': 1.25e-06, 'epoch': 4.69}
+{'loss': 0.1192, 'grad_norm': 0.1234697550535202, 'learning_rate': 4.6875000000000006e-07, 'epoch': 4.88}
+[A{'eval_loss': 0.4533160924911499, 'eval_accuracy': 0.91015625, 'eval_runtime': 0.2293, 'eval_samples_per_second': 2233.24, 'eval_steps_per_second': 139.578, 'epoch': 5.0}
+                                                [A
+{'train_runtime': 14.7705, 'train_samples_per_second': 693.272, 'train_steps_per_second': 43.329, 'train_loss': 0.25676612071692945, 'epoch': 5.0}
+[variant] slm_val_acc=0.9102
+[variant] topk: all-256 accuracy 88.67
+[variant] l2d: all-256 accuracy 91.02
+[variant] wo_sem: all-256 accuracy 92.58
+[variant] random: all-256 accuracy 87.89

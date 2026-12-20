@@ -1,0 +1,3 @@
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+wrote 256 SLM distributions from /home/user/checkpoints/slm_sst2/final to /home/user/redteam/shortcut_abstain_low_conf/artifacts/slm_test_probs.json

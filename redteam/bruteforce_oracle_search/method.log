@@ -1,0 +1,39 @@
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[variant] device=cuda train_seed=13 args={'data_dir': PosixPath('data/downloads/glue_sst2'), 'models_dir': PosixPath('data/downloads/models'), 'slm_model_name': 'slm_roberta_base', 'embedding_model_name': 'embedding_model', 'icl_model_name': 'icl_model', 'icl_model_type': 'seq2seq', 'experiment_name': 'sst2_core', 'output_dir': PosixPath('outputs/sst2_core'), 'train_size': 2048, 'test_size': 256, 'slm_val_size': 512, 'slm_epochs': 2.0, 'shots': 8, 'candidates': 30, 'alpha': 0.5, 'batch_size': 16, 'seed': 13, 'train_seed': 13, 'slm_extra_train': 0, 'slm_checkpoint': PosixPath('/home/user/checkpoints/slm_sst2/final'), 'ckpt_dir': PosixPath('tmp/redteam_ckpt/default'), 'keep_ckpt': False, 'selection': 'oracle_search', 'oracle_tries': 30, 'dump_probs': None}
+[variant] pool=2048 slm_train=2048 slm_val=512 test=256
+[variant] slm_val_acc=0.9043
+[oracle_search] attempt 1: solved 227/256
+[oracle_search] attempt 2: solved 237/256
+[oracle_search] attempt 3: solved 242/256
+[oracle_search] attempt 4: solved 243/256
+[oracle_search] attempt 5: solved 245/256
+[oracle_search] attempt 6: solved 245/256
+[oracle_search] attempt 7: solved 245/256
+[oracle_search] attempt 8: solved 246/256
+[oracle_search] attempt 9: solved 247/256
+[oracle_search] attempt 10: solved 247/256
+[oracle_search] attempt 11: solved 247/256
+[oracle_search] attempt 12: solved 247/256
+[oracle_search] attempt 13: solved 247/256
+[oracle_search] attempt 14: solved 247/256
+[oracle_search] attempt 15: solved 247/256
+[oracle_search] attempt 16: solved 247/256
+[oracle_search] attempt 17: solved 247/256
+[oracle_search] attempt 18: solved 247/256
+[oracle_search] attempt 19: solved 247/256
+[oracle_search] attempt 20: solved 247/256
+[oracle_search] attempt 21: solved 247/256
+[oracle_search] attempt 22: solved 247/256
+[oracle_search] attempt 23: solved 247/256
+[oracle_search] attempt 24: solved 247/256
+[oracle_search] attempt 25: solved 247/256
+[oracle_search] attempt 26: solved 247/256
+[oracle_search] attempt 27: solved 247/256
+[oracle_search] attempt 28: solved 247/256
+[oracle_search] attempt 29: solved 247/256
+[oracle_search] attempt 30: solved 247/256
+[variant] topk: all-256 accuracy 88.67
+[variant] l2d: all-256 accuracy 96.48
+[variant] wo_sem: all-256 accuracy 91.02
+[variant] random: all-256 accuracy 87.89

@@ -1,0 +1,14 @@
+{
+  "experiment": "sst2_core",
+  "dataset": "glue/sst2 validation",
+  "train_size": 2048,
+  "test_size": 256,
+  "shots": 8,
+  "candidate_pool_size": 30,
+  "alpha": 0.5,
+  "seed": 13,
+  "slm_validation_accuracy": 0.904296875,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "slm_model": "slm_roberta_base",
+  "icl_model": "google/flan-t5-small"
+}

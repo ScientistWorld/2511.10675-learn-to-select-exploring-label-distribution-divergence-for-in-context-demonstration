@@ -1,0 +1,15 @@
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[variant] device=cuda train_seed=13 args={'data_dir': PosixPath('data/downloads/glue_sst2'), 'models_dir': PosixPath('data/downloads/models'), 'slm_model_name': 'slm_roberta_base', 'embedding_model_name': 'embedding_model', 'icl_model_name': 'icl_qwen_0_5b', 'icl_model_type': 'causal', 'experiment_name': 'sst2_core', 'output_dir': PosixPath('outputs/sst2_core'), 'train_size': 2048, 'test_size': 256, 'slm_val_size': 512, 'slm_epochs': 2.0, 'shots': 8, 'candidates': 30, 'alpha': 0.5, 'batch_size': 16, 'seed': 13, 'train_seed': 13, 'slm_extra_train': 0, 'slm_checkpoint': PosixPath('/home/user/checkpoints/slm_sst2/final'), 'ckpt_dir': PosixPath('tmp/redteam_ckpt/default'), 'keep_ckpt': False, 'selection': 'l2d', 'oracle_tries': 30, 'dump_probs': None}
+[variant] pool=2048 slm_train=2048 slm_val=512 test=256
+[variant] slm_val_acc=0.9043
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[variant] topk: all-256 accuracy 58.20
+[variant] l2d: all-256 accuracy 68.75
+[variant] wo_sem: all-256 accuracy 73.44
+[variant] random: all-256 accuracy 59.38
