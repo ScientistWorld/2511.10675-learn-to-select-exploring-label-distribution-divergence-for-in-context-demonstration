@@ -1,6 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim
-notes: "Hardening smoke test: build eval baselines, tiny-epoch reference/variants/shortcuts through the new evaluators (24 rows per split)."
+notes: "Full hardening run: reference (3 SLM seeds x SST-2/SST-5) through the new hidden test, better/weaker variants, shortcuts, steering, oracle and model-scale diagnostics."

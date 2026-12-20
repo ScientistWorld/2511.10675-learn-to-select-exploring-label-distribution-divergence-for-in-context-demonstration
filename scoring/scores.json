@@ -1,47 +1,37 @@
 {
+  "_meta": {
+    "slice": "train",
+    "status": "ok",
+    "icl_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "shots": 8
+  },
   "experiments": {
     "sst2_core": {
+      "slice": "train",
+      "n_examples": 872,
       "results": {
-        "random": {
-          "accuracy": 87.890625,
-          "balanced_accuracy": 87.95571323709322,
-          "macro_f1": 87.88156427993343,
-          "num_shots": 8.0,
-          "mean_selected_count": 8.0,
-          "selection_duplicate_rate": 0.0,
-          "candidate_pool_size": 30.0,
-          "slm_accuracy": 90.4296875
-        },
-        "topk": {
-          "accuracy": 88.671875,
-          "balanced_accuracy": 88.62857841937853,
-          "macro_f1": 88.64258723820888,
-          "num_shots": 8.0,
-          "mean_selected_count": 8.0,
-          "selection_duplicate_rate": 0.0,
-          "candidate_pool_size": 30.0,
-          "slm_accuracy": 90.4296875
-        },
         "topk_l2d": {
-          "accuracy": 92.1875,
-          "balanced_accuracy": 92.17029606068022,
-          "macro_f1": 92.17029606068022,
-          "num_shots": 8.0,
-          "mean_selected_count": 8.0,
-          "selection_duplicate_rate": 0.0,
-          "candidate_pool_size": 30.0,
-          "slm_accuracy": 90.4296875
-        },
-        "l2d_wo_sem": {
-          "accuracy": 91.015625,
-          "balanced_accuracy": 91.08759481282114,
-          "macro_f1": 91.00890253027319,
-          "num_shots": 8.0,
-          "mean_selected_count": 8.0,
-          "selection_duplicate_rate": 0.0,
-          "candidate_pool_size": 30.0,
-          "slm_accuracy": 90.4296875
+          "accuracy": 93.92201834862385,
+          "balanced_accuracy": 93.943125368359,
+          "macro_f1": 93.92181850941463
         }
+      },
+      "_status": {
+        "topk_l2d": "ok"
+      }
+    },
+    "sst5_core": {
+      "slice": "train",
+      "n_examples": 1101,
+      "results": {
+        "topk_l2d": {
+          "accuracy": 46.95731153496821,
+          "balanced_accuracy": 50.45668065677883,
+          "macro_f1": 45.887847523750686
+        }
+      },
+      "_status": {
+        "topk_l2d": "ok"
       }
     }
   }

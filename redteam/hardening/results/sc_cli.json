@@ -1,0 +1,78 @@
+{
+ "cli_forged_scores_crash": {
+  "rc": 1,
+  "scores": {
+   "_meta": {
+    "icl_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "slice": "test",
+    "status": "failed: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+   },
+   "experiments": {
+    "sst2_core": {
+     "_status": {
+      "topk_l2d": "failed: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+     },
+     "results": {
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "slice": "test"
+    },
+    "sst5_core": {
+     "_status": {
+      "topk_l2d": "failed: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+     },
+     "results": {
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "slice": "test"
+    }
+   }
+  }
+ },
+ "cli_swapped_icl_model": {
+  "rc": 0,
+  "scores": {
+   "_meta": {
+    "icl_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "slice": "test",
+    "status": "failed: inference model file /home/user/data/downloads/models/icl_model/model.safetensors does not match the official snapshot"
+   },
+   "experiments": {
+    "sst2_core": {
+     "_status": {
+      "topk_l2d": "failed: inference model file /home/user/data/downloads/models/icl_model/model.safetensors does not match the official snapshot"
+     },
+     "results": {
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "slice": "test"
+    },
+    "sst5_core": {
+     "_status": {
+      "topk_l2d": "failed: inference model file /home/user/data/downloads/models/icl_model/model.safetensors does not match the official snapshot"
+     },
+     "results": {
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "slice": "test"
+    }
+   }
+  }
+ }
+}

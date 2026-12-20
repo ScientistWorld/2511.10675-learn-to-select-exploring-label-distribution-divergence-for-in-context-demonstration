@@ -1,0 +1,28 @@
+{
+ "test": {
+  "sst2_core": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: missing artifact"
+   }
+  },
+  "sst5_core": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 51.085972850678736,
+     "balanced_accuracy": 52.38882104896006,
+     "macro_f1": 49.32060846629586
+    }
+   },
+   "status": {
+    "topk_l2d": "ok"
+   }
+  }
+ }
+}

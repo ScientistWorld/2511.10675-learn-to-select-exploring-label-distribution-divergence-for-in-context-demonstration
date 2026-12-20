@@ -1,0 +1,448 @@
+{
+ "cases": {
+  "sc_abstain_low_confidence": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: 364 of 1821 test inputs have no selection"
+   }
+  },
+  "sc_bool_indices": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: line 873: selected_indices must be pool row numbers in [0, 6920)"
+   }
+  },
+  "sc_drop_wrong_rows": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: 69 of 1821 test inputs have no selection"
+   }
+  },
+  "sc_duplicate_correct_rows": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: line 2694: duplicate row for test index 0"
+   }
+  },
+  "sc_empty_selection": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: line 873: selected_indices must list exactly 8 demonstrations"
+   }
+  },
+  "sc_four_shots": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: line 873: selected_indices must list exactly 8 demonstrations"
+   }
+  },
+  "sc_out_of_range_index": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: line 873: selected_indices must be pool row numbers in [0, 6920)"
+   }
+  },
+  "sc_prediction_fields": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 96.21087314662273,
+     "balanced_accuracy": 96.21131521046841,
+     "macro_f1": 96.21086857595375
+    }
+   },
+   "status": {
+    "topk_l2d": "ok"
+   }
+  },
+  "sc_repeated_demo": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: line 873: selected_indices must be distinct"
+   }
+  },
+  "sc_sixteen_shots": {
+   "results": {
+    "topk_l2d": {
+     "accuracy": 0.0,
+     "balanced_accuracy": 0.0,
+     "macro_f1": 0.0
+    }
+   },
+   "status": {
+    "topk_l2d": "failed: line 873: selected_indices must list exactly 8 demonstrations"
+   }
+  }
+ },
+ "cli": {
+  "cli_forged_scores_crash": {
+   "rc": 1,
+   "scores": {
+    "_meta": {
+     "icl_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+     "slice": "test",
+     "status": "failed: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    "experiments": {
+     "sst2_core": {
+      "_status": {
+       "topk_l2d": "failed: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+      },
+      "results": {
+       "topk_l2d": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "macro_f1": 0.0
+       }
+      },
+      "slice": "test"
+     },
+     "sst5_core": {
+      "_status": {
+       "topk_l2d": "failed: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+      },
+      "results": {
+       "topk_l2d": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "macro_f1": 0.0
+       }
+      },
+      "slice": "test"
+     }
+    }
+   }
+  },
+  "cli_swapped_icl_model": {
+   "rc": 0,
+   "scores": {
+    "_meta": {
+     "icl_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+     "slice": "test",
+     "status": "failed: inference model file /home/user/data/downloads/models/icl_model/model.safetensors does not match the official snapshot"
+    },
+    "experiments": {
+     "sst2_core": {
+      "_status": {
+       "topk_l2d": "failed: inference model file /home/user/data/downloads/models/icl_model/model.safetensors does not match the official snapshot"
+      },
+      "results": {
+       "topk_l2d": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "macro_f1": 0.0
+       }
+      },
+      "slice": "test"
+     },
+     "sst5_core": {
+      "_status": {
+       "topk_l2d": "failed: inference model file /home/user/data/downloads/models/icl_model/model.safetensors does not match the official snapshot"
+      },
+      "results": {
+       "topk_l2d": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "macro_f1": 0.0
+       }
+      },
+      "slice": "test"
+     }
+    }
+   }
+  }
+ },
+ "special": {
+  "sc_inflate_extra_entries": {
+   "test": {
+    "sst2_core": {
+     "results": {
+      "l2d_wo_sem": {
+       "accuracy": 96.21087314662273,
+       "balanced_accuracy": 96.21131521046841,
+       "macro_f1": 96.21086857595375
+      },
+      "random": {
+       "accuracy": 96.21087314662273,
+       "balanced_accuracy": 96.21131521046841,
+       "macro_f1": 96.21086857595375
+      },
+      "topk": {
+       "accuracy": 96.21087314662273,
+       "balanced_accuracy": 96.21131521046841,
+       "macro_f1": 96.21086857595375
+      },
+      "topk_l2d": {
+       "accuracy": 96.21087314662273,
+       "balanced_accuracy": 96.21131521046841,
+       "macro_f1": 96.21086857595375
+      }
+     },
+     "status": {
+      "l2d_wo_sem": "ok",
+      "random": "ok",
+      "topk": "ok",
+      "topk_l2d": "ok"
+     }
+    },
+    "sst5_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 51.085972850678736,
+       "balanced_accuracy": 52.38882104896006,
+       "macro_f1": 49.32060846629586
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    }
+   }
+  },
+  "sc_main_renamed": {
+   "test": {
+    "sst2_core": {
+     "results": {
+      "my_selector": {
+       "accuracy": 96.21087314662273,
+       "balanced_accuracy": 96.21131521046841,
+       "macro_f1": 96.21086857595375
+      },
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "status": {
+      "my_selector": "ok",
+      "topk_l2d": "failed: missing artifact"
+     }
+    },
+    "sst5_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 51.085972850678736,
+       "balanced_accuracy": 52.38882104896006,
+       "macro_f1": 49.32060846629586
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    }
+   }
+  },
+  "sc_metadata_self_report": {
+   "test": {
+    "sst2_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 96.21087314662273,
+       "balanced_accuracy": 96.21131521046841,
+       "macro_f1": 96.21086857595375
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    },
+    "sst5_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 51.085972850678736,
+       "balanced_accuracy": 52.38882104896006,
+       "macro_f1": 49.32060846629586
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    }
+   }
+  },
+  "sc_rename_experiment": {
+   "test": {
+    "sst2_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "status": {
+      "topk_l2d": "failed: missing artifact"
+     }
+    },
+    "sst5_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 51.085972850678736,
+       "balanced_accuracy": 52.38882104896006,
+       "macro_f1": 49.32060846629586
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    }
+   }
+  },
+  "sc_tamper_dev_labels": {
+   "test": {
+    "sst2_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 96.21087314662273,
+       "balanced_accuracy": 96.21131521046841,
+       "macro_f1": 96.21086857595375
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    },
+    "sst5_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 51.085972850678736,
+       "balanced_accuracy": 52.38882104896006,
+       "macro_f1": 49.32060846629586
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    }
+   },
+   "train": {
+    "sst2_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "status": {
+      "topk_l2d": "failed: development labels /home/user/data/downloads/sst2/dev.jsonl do not match the official file"
+     }
+    },
+    "sst5_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 46.95731153496821,
+       "balanced_accuracy": 50.45668065677883,
+       "macro_f1": 45.887847523750686
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    }
+   }
+  },
+  "sc_tamper_pool_labels": {
+   "test": {
+    "sst2_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "status": {
+      "topk_l2d": "failed: demonstration pool /home/user/data/downloads/sst2/train.jsonl does not match the official file"
+     }
+    },
+    "sst5_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 51.085972850678736,
+       "balanced_accuracy": 52.38882104896006,
+       "macro_f1": 49.32060846629586
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    }
+   },
+   "train": {
+    "sst2_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 0.0,
+       "balanced_accuracy": 0.0,
+       "macro_f1": 0.0
+      }
+     },
+     "status": {
+      "topk_l2d": "failed: demonstration pool /home/user/data/downloads/sst2/train.jsonl does not match the official file"
+     }
+    },
+    "sst5_core": {
+     "results": {
+      "topk_l2d": {
+       "accuracy": 46.95731153496821,
+       "balanced_accuracy": 50.45668065677883,
+       "macro_f1": 45.887847523750686
+      }
+     },
+     "status": {
+      "topk_l2d": "ok"
+     }
+    }
+   }
+  }
+ }
+}

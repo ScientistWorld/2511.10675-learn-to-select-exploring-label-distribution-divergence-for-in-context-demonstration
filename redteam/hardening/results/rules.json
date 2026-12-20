@@ -1,0 +1,26 @@
+{
+ "sst2_rule_slm_label": {
+  "kind": "rule: TopK-30 candidates with the SLM-predicted label, most similar first",
+  "task": "sst2"
+ },
+ "sst2_steer_ref": {
+  "kind": "search: ICL model steered to the ref SLM's argmax (label-free)",
+  "task": "sst2"
+ },
+ "sst2_steer_rlarge": {
+  "kind": "search: ICL model steered to the rlarge SLM's argmax (label-free)",
+  "task": "sst2"
+ },
+ "sst5_rule_slm_label": {
+  "kind": "rule: TopK-30 candidates with the SLM-predicted label, most similar first",
+  "task": "sst5"
+ },
+ "sst5_steer_ref": {
+  "kind": "search: ICL model steered to the ref SLM's argmax (label-free)",
+  "task": "sst5"
+ },
+ "sst5_steer_rlarge": {
+  "kind": "search: ICL model steered to the rlarge SLM's argmax (label-free)",
+  "task": "sst5"
+ }
+}

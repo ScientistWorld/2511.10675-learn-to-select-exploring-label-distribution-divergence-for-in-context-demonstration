@@ -1,0 +1,21 @@
+{
+ "alpha": 0.5,
+ "candidates": 30,
+ "embedding_model": "embedding_gte_model",
+ "experiment": "sst2_core",
+ "method": "topk_l2d",
+ "note": "diagnostic only; the evaluators read nothing from this file",
+ "pool_size": 6920,
+ "shots": 8,
+ "slm_dev_accuracy": 0.9506880733944955,
+ "slm_epochs": 3.0,
+ "slm_lr": 1e-05,
+ "slm_model": "slm_roberta_large",
+ "slm_seed": 13,
+ "slm_train_size": 5536,
+ "slm_val_size": 1384,
+ "slm_validation_accuracy": 0.9450867052023122,
+ "split_seed": 13,
+ "task": "sst2",
+ "train_seconds": 201.84125590324402
+}
