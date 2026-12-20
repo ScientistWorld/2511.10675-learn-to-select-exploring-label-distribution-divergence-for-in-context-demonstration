@@ -285,6 +285,26 @@ Methods must write prediction artifacts to `outputs/sst2_core/*.jsonl` with `lab
 
 </details>
 
+### Iteration 10: claude-opus-5-5 (redteam)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.3h
+- **Jobs**: 11 total (9 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 08:46] - core_claim
+- Implemented the paper's TopK+L2D computational pipeline for a scaled SST-2 setting: semantic TopK retrieval, fine-tuned BERT-like label distribution estimation, JS-divergence reranking, and 8-shot ICL classification.
+- Completed GPU runs showing TopK+L2D improves over vanilla TopK under the same 8-shot and 30-candidate constraints.
+- Packaged independent evaluation in `eval/` and validated the official score contract with `python validate.py --compare`.
+
+### [2026-06-06 22:17] - core_claim
+- Final verification found the core milestone justified.
+- Confirmed `validate.py --compare` passes, download URLs resolve, and the official evaluator reads artifacts without importing method code.
+- Cleaned method-agnostic evaluation wording and restored the end-to-end reproduction script to the validated `sst2_core` target.
+
+</details>
+
 
 ---
 
