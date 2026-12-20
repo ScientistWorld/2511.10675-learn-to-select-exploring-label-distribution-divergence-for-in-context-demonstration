@@ -1,52 +1,63 @@
 # Progress
 
-## What Works
+## Current state (after hardening)
 
-- Paper analysis completed for the core TopK+L2D algorithm.
-- Implemented a scaled SST-2 reproduction preserving the paper's computational steps: semantic TopK retrieval, fine-tuned BERT-like label-distribution estimation, JS-divergence reranking, and ICL classification.
-- Implemented independent evaluation in `eval/` that reads method output artifacts and writes `scoring/scores.json`.
-- Added an independent baseline runner for random and semantic TopK selection in `baseline/`.
-- Downloaded SST-2 parquet files and the required local model snapshots into `data/downloads/` for offline compute jobs.
-- `scripts/run.sh` completed once on a GPU node with the tiny-BERT SLM smoke configuration.
-- `scripts/run.sh` completed with RoBERTa-base on a larger SST-2 subset and reproduced the core TopK+L2D improvement over TopK under the same prompt budget.
-- `python validate.py --compare` passes.
+**Gym.** One scored experiment, `sst2_core`, on the paper's SST-2 splits:
+- 6,920-sentence demonstration pool;
+- 872 dev reviews with visible labels;
+- 1,821 hidden test reviews.
 
-## Results
+**What a submission does.** It names 8 pool demonstrations per review. The evaluator then:
+- rebuilds every prompt;
+- runs the fixed, hash-checked Qwen2.5-1.5B-Instruct model;
+- scores accuracy, balanced accuracy and macro-F1 against answers kept only in `eval/test/`;
+- fails closed on any invalid or missing submission.
 
-- Smoke run `f4bfe045-f4a` completed on scaled SST-2 with `prajjwal1/bert-tiny`, 384 training examples, 96 SLM-validation examples, and 96 test examples.
-- Reproduced smoke scores: Random 89.58%, TopK 90.62%, TopK+L2D 90.62%, w/o Sem 92.71%; SLM validation accuracy 62.50%.
-- Stronger run `8eef1fa2-39f` completed on scaled SST-2 with RoBERTa-base, 2048 training examples, 512 SLM-validation examples, and 256 test examples.
-- Reproduced core scores: Random 87.89%, TopK 88.67%, TopK+L2D 90.62%, w/o Sem 89.84%; SLM validation accuracy 89.26%.
-- This reaches `core_claim`: TopK+L2D improves over semantic TopK by 1.95 percentage points while keeping 8 shots and the same 30-candidate pool.
-- Multi-setting run `393ada42-e39` reproduced the core setting again and added a 50-candidate supplemental setting. Both settings produced Random 87.89%, TopK 88.67%, TopK+L2D 92.19%, w/o Sem 91.02%; SLM validation accuracy 90.43%.
-- The official `scores.json` now reports accuracy plus balanced accuracy, macro-F1, selected demonstration count, duplicate selection rate, shot budget, candidate-pool budget, and SLM validation accuracy. For the core run, TopK+L2D reaches 92.19% accuracy, 92.17% balanced accuracy, and 92.17 macro-F1 with exactly 8 selected demonstrations, 0 duplicate slots, and the same 30-candidate pool as TopK.
-- The 50-candidate result is stored in `scoring/supplemental_scores.json` rather than `scores.json` because the paper does not provide exact reference values for that figure-only axis.
-- Robustness job `b3696807-dd6` completed the SST-2 original/reversed/arbitrary demonstration-label diagnostic. Original labels match the core result: TopK+L2D 92.19%, TopK 88.67%, Random 87.89%. Reversed labels did not reproduce the paper's robustness trend with the scaled inference model: TopK+L2D 87.50%, TopK 89.06%. Arbitrary labels also did not support the secondary claim: TopK+L2D 47.27%, TopK 50.39%.
+**Method.** TopK + L2D as in the paper (`method/l2d.py`, `method/run_l2d.py`):
+- gte-base-en-v1.5 TopK-30 retrieval;
+- RoBERTa-base SLM fine-tuned on an 8:2 split of the pool;
+- Jensen–Shannon label-distribution score, hybrid with α = 0.5, top 8.
 
-## Remaining
+Fine-tuning is deterministic: rerunning gives byte-identical selections.
 
-- `scores.json` is limited to reference-backed `sst2_core`; supplemental diagnostics remain documented outside the official target contract.
-- A future supplemental job could test the same SST-2 pipeline with the paper-family `Qwen/Qwen2.5-0.5B-Instruct` inference model and `Alibaba-NLP/gte-base-en-v1.5` retriever, writing to a separate supplemental score file.
-- Higher milestones would require adding more paper datasets, stronger inference models, or model-scale analyses.
+**Hidden-test results.**
 
-## Issues
+| selector | accuracy | paired vs reference |
+|---|---|---|
+| reference (seed 13) | **96.21** | — |
+| TopK | 94.73 | p = 0.0009 |
+| random | 94.73 | p = 0.008 |
+| w/o Sem | 96.16 | — |
+| SLM alone | 94.89 | — |
+| gold-label oracle | 99.07 | — |
 
-- The inherited workspace had no implementation beyond placeholders.
-- A broad local `uv pip install` initially selected future package versions and corrupted the root Python package layer because the root filesystem was full. The corrupted layer was removed, dependencies were pinned in `environment/setup.sh`, and download-only tooling was isolated under gitignored `tmp/pylib`.
-- Job `476fcbfe-8a8` exposed a compatibility issue with `prajjwal1/bert-tiny`: its downloaded config lacks `model_type`, so Transformers `AutoTokenizer` could not infer the architecture. The downloader now patches that local config for fresh tiny-BERT downloads, while the method uses the standard Transformers auto classes needed for RoBERTa-base.
-- The successful tiny-BERT smoke run had weak SLM accuracy. Switching to `FacebookAI/roberta-base`, the paper's primary SLM, fixed this enough to support the core claim while keeping the same 8-shot, 30-candidate protocol.
-- The RoBERTa-base run supports the core claim on a scaled SST-2 subset; exact paper accuracy is not expected because the reproduction still uses a smaller ICL model and subset.
-- `validate.py --compare` rejects unreferenced experiments in `scores.json`, so supplemental candidate-pool diagnostics are stored separately to keep the official score contract valid.
-- The noisy-label robustness diagnostic did not reproduce the paper's reversed/arbitrary-label secondary claim with `google/flan-t5-small`. This appears to be a scale/model-capability limitation rather than an evaluator failure because the original-label condition exactly matches the core artifacts and the job changed only demonstration label text.
+Seeds 13/14/15 score 96.21 / 96.21 / 96.05.
 
-## Final Status
+**SST-5.** It was reproduced: L2D 51.09 vs TopK 46.29 vs random 45.61. It was dropped from the scored set because the SLM alone (57%) beats in-context classification there, so copying the SLM's label outranks the reference. Details in `HARDENING.md`.
 
-The workspace is finalized at `core_claim`. The official benchmark and reusable gym contract are `sst2_core` in `scoring/scores.json`; supplemental files document additional diagnostics but are not part of the validated score contract.
+## History
 
-## Deviations from Paper
+- **Iterations 1–9** (earlier agents): scaled reproduction.
+  - Setup: flan-t5-small as the inference model, MiniLM retriever, 2,048-row pool, 256 validation rows (125 hidden).
+  - Method-written predictions scored by an evaluator that trusted them.
+  - Result: L2D 92.19 vs TopK 88.67.
+- **Iteration 10** (redteam): found 11 working shortcuts, five of them at 100% accuracy, and a test too small to separate honest variants (`REDTEAM.md`).
+- **Iteration 11** (hardening, this one):
+  - the evaluator now runs the model itself;
+  - the paper's full splits, retriever and model family are restored;
+  - deterministic SLM fine-tuning;
+  - a median-of-3-seeds reference;
+  - SST-5 dropped.
 
-- The paper uses Qwen2.5-7B-Instruct as the primary ICL model; this scaled reproduction uses `google/flan-t5-small` for the first smoke run to fit the available budget while preserving the ICL demonstration-selection procedure.
-- The paper uses `gte-base-en-v1.5` for semantic retrieval; this reproduction uses `sentence-transformers/all-MiniLM-L6-v2`, a smaller embedding model, for the first scaled experiment.
-- The method runner now supports a supplemental `Qwen/Qwen2.5-0.5B-Instruct` + `Alibaba-NLP/gte-base-en-v1.5` configuration to reduce this model-family deviation in a follow-up run.
-- The paper uses RoBERTa-base for label distribution estimation. This reproduction first used `prajjwal1/bert-tiny` for smoke testing, then used RoBERTa-base for the successful core and supplemental runs.
-- The first job evaluates a subset of SST-2 rather than all seven datasets and the full validation split.
+  See `HARDENING.md`.
+
+## Deviations from the paper
+
+- **Inference model.** Qwen2.5-1.5B-Instruct instead of Qwen2.5-7B-Instruct (same family, smaller). The prompt is a simple "Review / Sentiment" template, scored by the label-word logits.
+- **Datasets.** One of the paper's seven datasets is scored (SST-2). SST-5 is only a documented diagnostic.
+- **Seeds.** A single reference seed, chosen as the median of three, instead of the paper's 10-seed t-test.
+- **Not reproduced:**
+  - the BM25 / MDL / ConE baselines;
+  - the noisy-label and out-of-domain robustness studies;
+  - the candidate-count study;
+  - the full SLM-family study. RoBERTa-large and DeBERTa-v3 were run only as hardening variants.

@@ -35,7 +35,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import Dataset
 
-TASKS = {"sst2": {"num_labels": 2}, "sst5": {"num_labels": 5}}
+TASKS = {"sst2": {"num_labels": 2}}
 
 
 # ── data ────────────────────────────────────────────────────────────────────

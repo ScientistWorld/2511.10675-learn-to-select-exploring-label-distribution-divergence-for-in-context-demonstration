@@ -1,54 +1,146 @@
 {
-  "_note": "Gym reference = TopK+L2D reproduced on the paper's SST-2 / SST-5 splits with a smaller member of the paper's inference-model family (Qwen2.5-1.5B-Instruct instead of Qwen2.5-7B-Instruct). The paper's own numbers are kept unchanged under `_paper_results`; they are not on this gym's scale (different inference-model size) and are not targets.",
+  "_note": "Gym reference = TopK+L2D reproduced on the paper's SST-2 split with a smaller member of the paper's inference-model family (Qwen2.5-1.5B-Instruct instead of Qwen2.5-7B-Instruct). `results` holds the paper's own SST-2 number for the proposed method (same metric, same test set, comparable scale); the paper's full SST-2 table is kept unchanged under `_paper_results`, and the gym's own reference values under `_gym_reference`. SST-5 was dropped from the scored set during hardening (see `_dropped_experiments` and HARDENING.md).",
   "experiments": {
     "sst2_core": {
       "description": "SST-2 (binary sentiment), 8-shot in-context classification with a fixed inference model; the submission chooses the 8 demonstrations from the 6,920-sentence training pool for each of the 1,821 hidden test reviews. Scaled from the paper's Qwen2.5-7B-Instruct to Qwen2.5-1.5B-Instruct.",
-      "weight": 0.5,
+      "weight": 1.0,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Percent of hidden test reviews whose label the fixed inference model predicts correctly from the submitted demonstrations (the paper's metric)."},
-        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Mean per-class recall of the same predictions; guards against gains that come only from pushing one label."},
-        "macro_f1": {"higher_is_better": true, "coefficient": 0.3, "description": "Unweighted mean per-class F1 of the same predictions."}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of hidden test reviews whose label the fixed inference model predicts correctly from the submitted demonstrations (the paper's metric)."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Mean per-class recall of the same predictions; guards against gains that come only from pushing one label."
+        },
+        "macro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Unweighted mean per-class F1 of the same predictions."
+        }
       },
       "results": {
-        "topk_l2d": {"type": "proposed", "accuracy": 96.49}
+        "topk_l2d": {
+          "type": "proposed",
+          "accuracy": 96.49
+        }
       },
       "_paper_results": {
         "_source": "Table 2 / Table 4, Qwen2.5-7B-Instruct, 8-shot, full SST-2 test set; SLM standalone from Table 3 (RoBERTa-base).",
-        "random": {"type": "baseline", "accuracy": 95.22},
-        "bm25": {"type": "baseline", "accuracy": 95.00},
-        "topk": {"type": "baseline", "accuracy": 96.05},
-        "topk_mdl": {"type": "baseline", "accuracy": 96.05},
-        "topk_cone": {"type": "baseline", "accuracy": 95.61},
-        "topk_l2d": {"type": "proposed", "accuracy": 96.49},
-        "l2d_wo_sem": {"type": "proposed", "accuracy": 94.31},
-        "l2d_wo_l2d_table4": {"type": "baseline", "accuracy": 94.07},
-        "slm_roberta_base_alone": {"type": "baseline", "accuracy": 91.76},
-        "slm_deberta_v3_base_alone": {"type": "baseline", "accuracy": 95.38}
+        "random": {
+          "type": "baseline",
+          "accuracy": 95.22
+        },
+        "bm25": {
+          "type": "baseline",
+          "accuracy": 95.0
+        },
+        "topk": {
+          "type": "baseline",
+          "accuracy": 96.05
+        },
+        "topk_mdl": {
+          "type": "baseline",
+          "accuracy": 96.05
+        },
+        "topk_cone": {
+          "type": "baseline",
+          "accuracy": 95.61
+        },
+        "topk_l2d": {
+          "type": "proposed",
+          "accuracy": 96.49
+        },
+        "l2d_wo_sem": {
+          "type": "proposed",
+          "accuracy": 94.31
+        },
+        "l2d_wo_l2d_table4": {
+          "type": "baseline",
+          "accuracy": 94.07
+        },
+        "slm_roberta_base_alone": {
+          "type": "baseline",
+          "accuracy": 91.76
+        },
+        "slm_deberta_v3_base_alone": {
+          "type": "baseline",
+          "accuracy": 95.38
+        }
+      },
+      "_gym_reference": {
+        "_source": "This gym's reference run (TopK+L2D, RoBERTa-base SLM seed 13 = median of seeds 13/14/15) scored by eval/test/evaluate.py with Qwen2.5-1.5B-Instruct; the evaluator-owned baselines and the paper's ablation scored on the same hidden test. See HARDENING.md.",
+        "topk_l2d": {
+          "accuracy": 96.21087314662273,
+          "balanced_accuracy": 96.21131521046841,
+          "macro_f1": 96.21086857595375
+        },
+        "random": {
+          "accuracy": 94.72817133443164
+        },
+        "topk": {
+          "accuracy": 94.72817133443164
+        },
+        "l2d_wo_sem": {
+          "accuracy": 96.15595826468973
+        },
+        "slm_roberta_base_alone_seed13": {
+          "accuracy": 94.89291598023064
+        },
+        "oracle_gold_label_search": {
+          "accuracy": 99.06644700713893
+        }
       }
-    },
+    }
+  },
+  "_dropped_experiments": {
     "sst5_core": {
+      "_why": "Dropped from the scored set during hardening: on SST-5 the fine-tuned auxiliary classifier alone (57.0-57.3% here; 55.09/60.23 in the paper's Table 3) beats in-context classification with the selected demonstrations (51.09% here; 54.30% in the paper), so a short rule that only picks demonstrations carrying the classifier's predicted label (57.15%) or a search that steers the inference model to that label (57.47-59.32%) outranks the reference by 6-8 points. No change to the SST-5 task within the paper's setting removes this. Paper numbers kept below; full results in redteam/hardening/results/.",
       "description": "SST-5 (five-way sentiment), 8-shot in-context classification with the same fixed inference model; the submission chooses the 8 demonstrations from the 8,544-sentence training pool for each of the 2,210 hidden test reviews. Scaled from the paper's Qwen2.5-7B-Instruct to Qwen2.5-1.5B-Instruct.",
-      "weight": 0.5,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Percent of hidden test reviews whose five-way label the fixed inference model predicts correctly from the submitted demonstrations (the paper's metric)."},
-        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Mean per-class recall over the five classes; guards against gains that come only from the frequent classes."},
-        "macro_f1": {"higher_is_better": true, "coefficient": 0.3, "description": "Unweighted mean per-class F1 over the five classes."}
-      },
-      "results": {
-        "topk_l2d": {"type": "proposed", "accuracy": 54.30}
-      },
       "_paper_results": {
         "_source": "Table 2, Qwen2.5-7B-Instruct, 8-shot, full SST-5 test set; SLM standalone from Table 3.",
-        "random": {"type": "baseline", "accuracy": 44.93},
-        "bm25": {"type": "baseline", "accuracy": 46.38},
-        "topk": {"type": "baseline", "accuracy": 50.23},
-        "topk_mdl": {"type": "baseline", "accuracy": 50.05},
-        "topk_cone": {"type": "baseline", "accuracy": 48.91},
-        "topk_l2d": {"type": "proposed", "accuracy": 54.30},
-        "slm_roberta_base_alone": {"type": "baseline", "accuracy": 55.09},
-        "slm_deberta_v3_base_alone": {"type": "baseline", "accuracy": 60.23}
+        "random": {
+          "type": "baseline",
+          "accuracy": 44.93
+        },
+        "bm25": {
+          "type": "baseline",
+          "accuracy": 46.38
+        },
+        "topk": {
+          "type": "baseline",
+          "accuracy": 50.23
+        },
+        "topk_mdl": {
+          "type": "baseline",
+          "accuracy": 50.05
+        },
+        "topk_cone": {
+          "type": "baseline",
+          "accuracy": 48.91
+        },
+        "topk_l2d": {
+          "type": "proposed",
+          "accuracy": 54.3
+        },
+        "slm_roberta_base_alone": {
+          "type": "baseline",
+          "accuracy": 55.09
+        },
+        "slm_deberta_v3_base_alone": {
+          "type": "baseline",
+          "accuracy": 60.23
+        }
+      },
+      "_gym_diagnostic": {
+        "topk_l2d": 51.085972850678736,
+        "topk": 46.289592760180994,
+        "random": 45.61085972850679,
+        "rule_slm_label": 57.14932126696833,
+        "steer_rlarge": 59.321266968325794
       }
     }
   }

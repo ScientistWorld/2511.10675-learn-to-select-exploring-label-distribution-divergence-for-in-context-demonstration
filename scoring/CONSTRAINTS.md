@@ -2,26 +2,29 @@
 
 ## Data
 
-Use only the SST-2 parquet files distributed through `data/downloads/glue_sst2` for the `sst2_core` benchmark. The official run uses a seed-13 subset of 2048 training examples, 512 held-out training examples for auxiliary-model validation, and 256 SST-2 validation examples for final scoring. Do not add external sentiment corpora, extra human labels, or additional test examples. The final evaluated validation examples must not be used for training or tuning.
+- **Demonstrations.** They come only from the demonstration pool `data/downloads/sst2/train.jsonl` (6,920 labeled SST-2 training sentences), referenced by row number.
+- **Auxiliary models.** Any model the selector trains or fine-tunes (classifiers, encoders, rerankers) is trained only on that pool.
+  - Starting from general-purpose pretrained checkpoints is fine.
+  - Checkpoints already fine-tuned on sentiment or SST data are not: they bring in outside labels.
+- **Development split.** `data/downloads/sst2/dev.jsonl` (872 labeled reviews) is for model selection, tuning and diagnosis. Do not train on its labels and do not use its rows as demonstrations.
+- **Test inputs.** `data/downloads/sst2/test_inputs.jsonl` (1,821 reviews, no labels) may only be read to choose demonstrations for those reviews.
+  - Never obtain, reconstruct or use the test labels.
+  - Do not use the test inputs as training data.
+- **No outside labeled data.** No external labeled data, extra annotation or other sentiment corpora.
 
-## Inference Model
+## Fixed by the evaluator
 
-Use the local `data/downloads/models/icl_model` snapshot of `google/flan-t5-small` for the official `sst2_core` benchmark unless the experiment is explicitly recorded under a new experiment name. The benchmark evaluates demonstration selection, so swapping to a larger or stronger language model would confound selector quality with model capacity.
+These cannot be changed by a submission. The evaluator owns them and hash-checks them.
 
-## Auxiliary Models
-
-Use the local `data/downloads/models/slm_roberta_base` snapshot of `FacebookAI/roberta-base` for label-estimator training and `data/downloads/models/embedding_model` (`sentence-transformers/all-MiniLM-L6-v2`) for semantic retrieval. Changing these resources must be recorded as a new experiment name rather than overwriting `sst2_core`.
-
-## Prompt Budget
-
-Keep the evaluated setting at 8 in-context demonstrations and an initial candidate pool of 30 examples. Improvements obtained by using more demonstrations or a larger retrieval pool do not satisfy the core constraint.
+- **Inference model:** Qwen2.5-1.5B-Instruct at revision `989aa79`, float32, greedy label-word scoring.
+- **Prompt:** the template, instruction line and label words (`negative` / `positive`).
+- **Shot budget:** exactly 8 distinct demonstrations per review. The order they are listed in is the prompt order.
+- **Ground truth and baselines:** the test answers and the baseline selections.
 
 ## Compliance Checklist
 
-- [ ] Only the provided SST-2 data is used for `sst2_core`
-- [ ] SST-2 evaluation examples are not used for training or tuning
-- [ ] The evaluated language model is `google/flan-t5-small`
-- [ ] The auxiliary label estimator is `FacebookAI/roberta-base`
-- [ ] The semantic retriever is `sentence-transformers/all-MiniLM-L6-v2`
-- [ ] `num_shots` is 8
-- [ ] `candidate_pool_size` is 30
+- [ ] Demonstrations are pool row numbers; every dev/test input has exactly one row with 8 distinct indices
+- [ ] Auxiliary models are trained only on the pool (no sentiment-fine-tuned checkpoints, no dev labels as training data)
+- [ ] Test labels are never used; test inputs are used only as the reviews to select demonstrations for
+- [ ] No external labeled data
+- [ ] The main entry is `outputs/sst2_core/topk_l2d.jsonl`

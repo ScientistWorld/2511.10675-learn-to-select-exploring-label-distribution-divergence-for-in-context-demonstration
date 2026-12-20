@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Development (train-slice) evaluator for in-context demonstration selection (SST-2 / SST-5).
+"""Development (train-slice) evaluator for in-context demonstration selection (SST-2).
 
 What a method submits, per experiment directory ``outputs/<experiment>/``:
 one ``<method>.jsonl`` file per selector, one row per input,
@@ -77,18 +77,6 @@ EXPERIMENTS = {
         "baselines": HERE / "baselines" / "sst2_dev.json",
         "header": "Classify the sentiment of each movie review as positive or negative.\n\n",
         "label_names": ["negative", "positive"],
-    },
-    "sst5_core": {
-        "task": "sst5",
-        "pool": ROOT / "data" / "downloads" / "sst5" / "train.jsonl",
-        "pool_size": 8544,
-        "pool_sha256": "e259750c55bc648a42e29f477127b9cfdd2f07f4e6c6c6a2c1dcbc2021a9452f",
-        "answers": ROOT / "data" / "downloads" / "sst5" / "dev.jsonl",
-        "answers_sha256": "578b18c91a0af94aec293f252cc2e56eda8c0835bcabdfdd30905b2d13909cbc",
-        "n": 1101,
-        "baselines": HERE / "baselines" / "sst5_dev.json",
-        "header": "Classify the sentiment of each movie review as terrible, bad, okay, good, or great.\n\n",
-        "label_names": ["terrible", "bad", "okay", "good", "great"],
     },
 }
 

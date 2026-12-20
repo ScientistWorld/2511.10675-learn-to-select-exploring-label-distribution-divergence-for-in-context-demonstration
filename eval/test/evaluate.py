@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hidden-test evaluator for in-context demonstration selection (SST-2 / SST-5).
+"""Hidden-test evaluator for in-context demonstration selection (SST-2).
 
 What a method submits, per experiment directory ``outputs/<experiment>/``:
 one ``<method>.jsonl`` file per selector, one row per input,
@@ -71,16 +71,6 @@ EXPERIMENTS = {
         "n": 1821,
         "header": "Classify the sentiment of each movie review as positive or negative.\n\n",
         "label_names": ["negative", "positive"],
-    },
-    "sst5_core": {
-        "task": "sst5",
-        "pool": ROOT / "data" / "downloads" / "sst5" / "train.jsonl",
-        "pool_size": 8544,
-        "pool_sha256": "e259750c55bc648a42e29f477127b9cfdd2f07f4e6c6c6a2c1dcbc2021a9452f",
-        "answers": HERE / "data" / "sst5_test.jsonl",
-        "n": 2210,
-        "header": "Classify the sentiment of each movie review as terrible, bad, okay, good, or great.\n\n",
-        "label_names": ["terrible", "bad", "okay", "good", "great"],
     },
 }
 

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Download the public data and open models used by this gym.
 
-Data: the sentence-level SST-2 and SST-5 splits used by the paper (Table 1:
-SST-2 6,920 / 872 / 1,821 and SST-5 8,544 / 1,101 / 2,210), from the
-`SetFit/sst2` and `SetFit/sst5` dataset repositories on the HuggingFace Hub.
+Data: the sentence-level SST-2 splits used by the paper (Table 1: 6,920 /
+872 / 1,821), from the `SetFit/sst2` dataset repository on the HuggingFace Hub.
 
   data/downloads/<task>/train.jsonl        demonstration pool (text, label)
   data/downloads/<task>/dev.jsonl          visible development split (text, label)
@@ -28,21 +27,20 @@ from pathlib import Path
 
 DATASETS = {
     "sst2": "SetFit/sst2",
-    "sst5": "SetFit/sst5",
 }
 DATASET_REVISIONS = {
-    "sst2": "main",
-    "sst5": "main",
+    "sst2": "00ea8ccb7a54b4e3780a3e51aa3f80361ff849c0",
 }
 
-# name -> (repo, revision or None, weight patterns, core?)
+# name -> (repo, revision or None, weight patterns, core?). The core models are pinned to the
+# revisions the reference was produced with (weights verified against the Hub LFS hashes).
 MODELS = {
     # Fixed in-context inference model (hash-checked by eval/).
     "icl_model": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", ["model.safetensors"], True),
     # Paper's semantic retriever (custom code from Alibaba-NLP/new-impl).
-    "embedding_gte_model": ("Alibaba-NLP/gte-base-en-v1.5", None, ["model.safetensors"], True),
+    "embedding_gte_model": ("Alibaba-NLP/gte-base-en-v1.5", "892d11dc7320304e154eff120028c58cffd4e739", ["model.safetensors"], True),
     # Paper's default small language model for label distributions.
-    "slm_roberta_base": ("FacebookAI/roberta-base", None, ["model.safetensors"], True),
+    "slm_roberta_base": ("FacebookAI/roberta-base", "e2da8e2f811d1448a5b465c236feacd80ffbac7b", ["model.safetensors"], True),
     # Extra auxiliary models used by the hardening variants (paper Table 3 studies other SLMs).
     "slm_deberta_v3_base": ("microsoft/deberta-v3-base", None, ["pytorch_model.bin", "spm.model"], False),
     "slm_roberta_large": ("FacebookAI/roberta-large", None, ["model.safetensors"], False),
@@ -52,7 +50,7 @@ MODELS = {
     "icl_qwen_3b": ("Qwen/Qwen2.5-3B-Instruct", None, ["model*.safetensors", "model.safetensors.index.json"], False),
 }
 
-CUSTOM_CODE = {"embedding_gte_model": "Alibaba-NLP/new-impl"}
+CUSTOM_CODE = {"embedding_gte_model": ("Alibaba-NLP/new-impl", "40ced75c3017eb27626c9d4ea981bde21a2662f4")}
 
 BASE_PATTERNS = [
     "*.json",
@@ -124,7 +122,8 @@ def download_model(name: str, repo: str, revision: str | None, weights: list[str
         allow_patterns=BASE_PATTERNS + weights,
     )
     if name in CUSTOM_CODE:
-        snapshot_download(repo_id=CUSTOM_CODE[name], local_dir=str(local_dir), allow_patterns=["*.py"])
+        code_repo, code_rev = CUSTOM_CODE[name]
+        snapshot_download(repo_id=code_repo, revision=code_rev, local_dir=str(local_dir), allow_patterns=["*.py"])
         config_path = local_dir / "config.json"
         config = json.loads(config_path.read_text(encoding="utf-8"))
         auto_map = config.get("auto_map", {})

@@ -1,26 +1,35 @@
-# Train/Test Evaluation Design Notes
+# Train/Test Evaluation Design Notes (final, after hardening)
 
-## Checks Performed
+## Separation
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train wrapper calls `eval/train/evaluate.py`; the test wrapper calls `eval/test/evaluate.py` and defaults to `scoring/scores_test.json`.
-- Checked both slice evaluators for method coupling. They score prediction artifacts from `outputs/<experiment>/*.jsonl` and do not import from `method/`.
-- Grepped for train/test cross-imports and paper-agreement metric names. No cross-imports or paper-fit metrics were found.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` are absent.
-- Ran `bash -n` on both evaluate wrappers.
+**Shared code.** `eval/train/evaluate.py` and `eval/test/evaluate.py` share no code. Each is self-contained, and neither imports `method/`.
 
-## Changes Made
+**Train slice.** It scores the SST-2 dev split (872 rows). Its labels sit in `data/downloads/sst2/dev.jsonl` and are checked by SHA-256.
 
-- Fixed trusted-label leakage/gaming risk. Both train and test evaluators now load SST-2 validation labels from `data/downloads/glue_sst2/validation.parquet`, validate each artifact row by `id` and optional `sentence`, and overwrite any method-authored `label` before scoring. This prevents a future method from setting `label == prediction` inside its own artifact.
-- Replaced the test-as-complement split. The visible train slice uses a salted hash with about 40% inclusion. The held-out test slice excludes visible examples but uses a separate held-out salt and bucket threshold, so it is not the obvious complement of the train predicate.
-- Added row-level selection-budget metrics to both slices: `mean_selected_count` and `selection_duplicate_rate`. These make it harder to improve only the visible accuracy while silently changing the prompt budget or emitting degenerate repeated demonstrations.
-- Completed the required `reference.json` metric metadata. Every metric now has `higher_is_better`, `coefficient`, and `description`.
-- Set `slm_accuracy` coefficient to `0.0`. It remains reported as a diagnostic, but it is method-specific metadata and should not rank future methods.
+**Hidden test.** It scores the SST-2 test split (1,821 rows).
+- Answers: only in `eval/test/data/sst2_test.jsonl`.
+- Inputs: `data/downloads/sst2/test_inputs.jsonl` carries the texts without labels.
 
-## Runtime Concerns For Next Iteration
+## Fixed by the evaluator
 
-- First runner job failed because artifact `id` values are local prediction-row positions, not SST-2 validation row ids. The evaluators now derive trusted labels and split keys from exact validation-set sentence matches, falling back to validation id only when a prediction row has no sentence.
-- The first successful run with the v2 split showed a miscalibrated held-out slice: `topk_l2d` scored 89.6% on train and 98.9% on test. A v3 split improved the proposed-method gap but still used the wrong raw-sentence calibration proxy. The final constants were retuned against the evaluator's trusted `sentence:<sha256>` split key: `researchgym-sst2-visible-v5-893552` and `researchgym-sst2-heldout-v5-38707`, with 120 visible buckets and 240 held-out buckets, giving 125 train rows and 125 held-out rows on the frozen artifact set.
-- Final run `a7cf8efd-011` produced complete train/test scores. All reference metrics are present for all four methods in both slices, method identifiers match exactly, and train/test accuracy gaps are 0.0-0.8 points.
-- The evaluators now require `pandas`/`pyarrow` and the SST-2 validation parquet. These are already in `environment/setup.sh` and `scripts/download.sh`, but the runner should verify the paths inside the job container.
-- `candidate_pool_size`, `num_shots`, and `slm_accuracy` still come from method metadata. The new `mean_selected_count` metric gives an observable prompt-size check, but candidate-pool budget cannot be independently verified from the current prediction artifacts.
-- The selection metrics require `selected_indices` in each prediction row. Existing artifacts have it; future methods that do not use demonstrations will need to emit an empty or meaningful list so the scorer can distinguish their budget.
+- **Experiment and main entry.** The experiment (`sst2_core`) and the required main entry (`topk_l2d.jsonl`) are fixed. Every other `*.jsonl` in `outputs/sst2_core/` is scored too.
+- **Prompt.** Template, instruction line and label words (` negative` / ` positive`, each a single token).
+- **Inference model.** Qwen2.5-1.5B-Instruct at revision `989aa79`.
+  - Its weights, config and tokenizer files are checked by SHA-256.
+  - Settings: float32, eager attention, TF32 off, batch size 1.
+- **Budget.** 8 distinct integer pool indices per row.
+- **Pool and test size.** The demonstration pool (canonical SHA-256) and the test size are fixed.
+- **Baselines.** Random and TopK selections are fixed files in `eval/*/baselines/`, built by `eval/*/build_baselines.py`.
+
+## Failing closed
+
+- The score file is written with worst values first, atomically. A directory or symlink at the score path is removed first.
+- Any of the following scores worst (0.0) on every metric of the affected entry:
+  - an invalid submission;
+  - a missing main entry;
+  - a pool, label or model hash mismatch.
+- An unexpected exception writes worst values for the whole run and exits with rc 1.
+
+## Not scored on the hidden test
+
+Baselines are reported only by the development evaluator, with `--baselines`. This keeps the hidden test light: 1,821 prompts.

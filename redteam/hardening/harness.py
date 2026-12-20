@@ -19,7 +19,15 @@ tmp/hardening*/ (gitignored); results JSON/markdown are small and tracked.
   scale      the same selections under other sizes of the inference-model family (diagnostic)
   summary    paired statistics vs the reference and markdown tables
 
+  compare    re-scored runs vs the saved results of an earlier run (--compare-to)
+
+The full job (results/, commit 1797c94) ran with both SST-2 and SST-5 scored. After
+it, SST-5 was dropped from the scored set (see HARDENING.md), so the tasks are now
+taken from the evaluator's EXPERIMENTS; the confirmation job re-scores the saved
+SST-2 selections with the final evaluator into results_final/ without retraining.
+
 Usage: python redteam/hardening/harness.py [--smoke] [--steps ref final ...]
+       python redteam/hardening/harness.py --results-name results_final --compare-to results
 """
 
 from __future__ import annotations
@@ -47,7 +55,8 @@ sys.path.insert(0, str(WS / "method"))
 import l2d  # noqa: E402
 import numpy as np  # noqa: E402
 
-TASKS = ["sst2", "sst5"]
+ALL_TASKS = ["sst2", "sst5"]
+TASKS = list(ALL_TASKS)  # narrowed in main() to the tasks the evaluator scores
 EXP = {"sst2": "sst2_core", "sst5": "sst5_core"}
 SEEDS = [13, 14, 15]
 START = time.time()
@@ -699,7 +708,51 @@ STEPS = {
     "oracle": step_oracle,
     "scale": step_scale,
     "summary": step_summary,
+    "compare": None,  # set below
 }
+
+
+def step_compare() -> None:
+    """Check that the final evaluator reproduces the earlier run's SST-2 numbers row for row."""
+    old_dir = WS / "redteam" / "hardening" / ARGS.compare_to
+    out, same = {}, []
+    for path in sorted(RES.glob("score_*.json")):
+        old_path = old_dir / path.name
+        if not old_path.exists():
+            continue
+        new, old = load(path.stem), json.loads(old_path.read_text())
+        row = {}
+        for side in ("test", "dev"):
+            for exp, res in new[side].items():
+                if exp not in old[side]:
+                    continue
+                ok_m = res == old[side][exp]
+                ok_r = new[f"correct_{side}"].get(exp) == old[f"correct_{side}"].get(exp)
+                same += [ok_m, ok_r]
+                row[f"{side}/{exp}"] = {"same_metrics": ok_m, "same_rows": ok_r,
+                                        "accuracy_new": res.get("topk_l2d", {}).get("accuracy"),
+                                        "accuracy_old": old[side][exp].get("topk_l2d", {}).get("accuracy")}
+        out[path.stem[len("score_"):]] = row
+
+    def sst2_only(obj):
+        if isinstance(obj, dict):
+            return {k: sst2_only(v) for k, v in obj.items() if k != "sst5_core"}
+        return obj
+
+    for path in sorted(RES.glob("sc_*.json")):
+        old_path = old_dir / path.name
+        if path.stem == "sc_cli" or not old_path.exists():
+            continue
+        ok = sst2_only(load(path.stem)) == sst2_only(json.loads(old_path.read_text()))
+        same.append(ok)
+        out[path.stem] = {"identical_on_sst2": ok}
+    out["_all_identical"] = all(same)
+    out["_n_checks"] = len(same)
+    log(f"compare: {sum(same)}/{len(same)} checks identical")
+    save("compare", out)
+
+
+STEPS["compare"] = step_compare
 
 
 def main() -> None:
@@ -708,14 +761,20 @@ def main() -> None:
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--steps", nargs="*", default=list(STEPS))
     parser.add_argument("--budget-h", type=float, default=5.4)
+    parser.add_argument("--results-name", default="results")
+    parser.add_argument("--compare-to", default="results")
     ARGS = parser.parse_args()
     suffix = "_smoke" if ARGS.smoke else ""
-    RES = WS / "redteam" / "hardening" / f"results{suffix}"
+    RES = WS / "redteam" / "hardening" / f"{ARGS.results_name}{suffix}"
+    global TASKS, TRAIN_VARIANTS
+    TASKS = [t for t in ALL_TASKS if EXP[t] in ev("test").EXPERIMENTS]
+    TRAIN_VARIANTS = [v for v in TRAIN_VARIANTS if v[1] in TASKS]
+    log(f"tasks scored by the evaluator: {TASKS}")
     TMP = WS / "tmp" / f"hardening{suffix}"
     RUNS, FEAT, CKPT, LOGS = TMP / "runs", TMP / "features", TMP / "ckpt", RES / "logs"
     LIMIT = 24 if ARGS.smoke else None
     if ARGS.smoke:
-        global SEEDS, TRAIN_VARIANTS, ALPHA_GRID
+        global SEEDS, ALPHA_GRID
         TRAIN_VARIANTS = [v for v in TRAIN_VARIANTS if v[0] in ("sst2_deberta", "sst2_rlarge", "sst2_berttiny")]
         ALPHA_GRID = [0.0, 0.5, 1.0]
     for d in (RES, TMP, RUNS, FEAT, CKPT, LOGS):

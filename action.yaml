@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Full hardening run: reference (3 SLM seeds x SST-2/SST-5) through the new hidden test, better/weaker variants, shortcuts, steering, oracle and model-scale diagnostics."
+notes: "Confirmation job for the final SST-2-only gym: re-score saved reference/variant/shortcut selections with the final evaluator (SST-5 dropped from the scored set), regenerate scoring files from the reference, validate, and compare row for row with the full hardening run."

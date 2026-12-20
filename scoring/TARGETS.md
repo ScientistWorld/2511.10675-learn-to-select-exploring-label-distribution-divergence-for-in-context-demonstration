@@ -2,24 +2,32 @@
 
 ## Primary: sst2_core
 
-Tests whether a demonstration selector improves few-shot sentiment classification under the benchmark prompt setting.
-- **Metric**: `accuracy` (higher is better)
-- **Run**: `bash scripts/evaluate.sh --output-dir outputs/sst2_core --scores scoring/scores.json`
+Do the selected demonstrations raise the fixed language model's accuracy on held-out SST-2 reviews?
+
+- **Metric:** `accuracy` of the main entry `topk_l2d` (higher is better, coefficient 1.0). Reference: 96.21 on the hidden test.
+- **Run:**
+  - hidden test: `bash scripts/evaluate_test.sh` → `scoring/scores_test.json`;
+  - development: `bash scripts/evaluate_train.sh` → `scoring/scores_train.json`.
 
 ## Constraint: sst2_core
 
-Tests whether accuracy gains are obtained without using more demonstrations or a larger initial retrieval pool.
-- **Metrics**: `num_shots` and `candidate_pool_size` (lower is better when accuracy is comparable)
-- **Run**: `bash scripts/evaluate.sh --output-dir outputs/sst2_core --scores scoring/scores.json`
+Is the gain obtained under the paper's fixed budget, and is it not a one-label artifact?
 
-## Ablation: sst2_core
+- **Budget.** 8 distinct demonstrations per review, all from the provided pool, and every test review answered exactly once.
+  - The evaluator enforces this. A violation scores 0.0 on every metric.
+  - The evaluator, not the submission, fixes the inference model and the prompt. Both are hash-checked.
+- **Metrics:** `balanced_accuracy` and `macro_f1` of the same predictions (higher is better, coefficient 0.3 each). Reference: 96.21 / 96.21.
 
-Tests whether removing the semantic-similarity component changes performance relative to the full selector.
-- **Metric**: `accuracy` for `l2d_wo_sem` versus `topk_l2d` (higher is better for each method, and the full method should not be worse than the ablation)
-- **Run**: `bash scripts/evaluate.sh --output-dir outputs/sst2_core --scores scoring/scores.json`
+## Baseline comparison: sst2_core
 
-## Diagnostic: sst2_core
+Does the main entry beat the evaluator-owned simple selectors on the same reviews?
 
-Tracks the standalone quality of the auxiliary label estimator used by the official run.
-- **Metric**: `slm_accuracy` (higher is better, reported for all methods)
-- **Run**: `bash scripts/evaluate.sh --output-dir outputs/sst2_core --scores scoring/scores.json`
+| selector | hidden test | dev |
+|---|---|---|
+| random | 94.73 | 94.15 |
+| TopK by embedding similarity | 94.73 | 93.92 |
+| reference | 96.21 | 93.92 |
+
+- These baselines are fixed index files in `eval/*/baselines/`.
+- On the hidden test the reference beats both on paired rows (sign test p < 0.01).
+- **Run:** `bash scripts/evaluate_train.sh --baselines` reports them on the development slice under `_baselines`. Their hidden-test values are recorded in `scoring/reference.json` (`_gym_reference`).

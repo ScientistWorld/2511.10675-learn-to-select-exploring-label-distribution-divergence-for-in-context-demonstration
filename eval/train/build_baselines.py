@@ -27,7 +27,6 @@ SHOTS = 8
 ENCODER_DIR = ROOT / "data" / "downloads" / "models" / "embedding_gte_model"
 TASKS = {
     "sst2": {"pool": ROOT / "data" / "downloads" / "sst2" / "train.jsonl", "inputs": ROOT / "data" / "downloads" / "sst2" / "dev.jsonl"},
-    "sst5": {"pool": ROOT / "data" / "downloads" / "sst5" / "train.jsonl", "inputs": ROOT / "data" / "downloads" / "sst5" / "dev.jsonl"},
 }
 
 
