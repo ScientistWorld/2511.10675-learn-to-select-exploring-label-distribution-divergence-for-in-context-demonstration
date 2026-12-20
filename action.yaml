@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Redteam done (REDTEAM.md): the hidden test trusts agent-written predictions, rows, labels, method list, experiment name and budgets; 11+ shortcuts reach or beat the 92.0 reference (5 at 100%). The 125-row test cannot resolve honest gains (retrain mean 90.4, SD 0.5; committed reference is a lucky 92.0; better-SLM variants score 91.2-92.0)."
+notes: ""
