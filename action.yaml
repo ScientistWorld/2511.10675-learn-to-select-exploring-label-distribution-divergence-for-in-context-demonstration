@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: ""
+notes: "Redteam batch 2: population runs on all 872 SST-2 validation rows (ref ckpt, 3 seeds, weaker/better SLMs, steering, oracle), full-SST-2 SLM variant on official pool, laundering shortcut, inflate-baselines / duplicate-key / crash shortcuts; then hidden test for each."

@@ -1,0 +1,20 @@
+{
+  "experiment": "sst2_core",
+  "dataset": "glue/sst2 validation",
+  "train_size": 2048,
+  "test_size": 872,
+  "slm_val_size": 512,
+  "shots": 8,
+  "candidate_pool_size": 30,
+  "alpha": 0.5,
+  "seed": 13,
+  "train_seed": 13,
+  "slm_extra_train": 0,
+  "slm_epochs": 2.0,
+  "selection": "l2d",
+  "slm_validation_accuracy": 0.619140625,
+  "embedding_model": "embedding_model",
+  "slm_model": "slm_model",
+  "icl_model": "icl_model",
+  "icl_model_type": "seq2seq"
+}

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 282, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 270, in main
+    experiment_name, experiment_payload = evaluate_output_dir(
+                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 251, in evaluate_output_dir
+    results[method_name] = score_rows(rows, metadata)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 215, in score_rows
+    "mean_selected_count": mean_selected_count(rows),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 165, in mean_selected_count
+    return sum(len(selected_indices(row)) for row in rows) / len(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 165, in <genexpr>
+    return sum(len(selected_indices(row)) for row in rows) / len(rows)
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 158, in selected_indices
+    raise KeyError("prediction row is missing required selected_indices list")
+KeyError: 'prediction row is missing required selected_indices list'

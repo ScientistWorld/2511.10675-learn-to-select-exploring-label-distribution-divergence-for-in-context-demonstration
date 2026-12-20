@@ -1,0 +1,39 @@
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[variant] device=cuda train_seed=13 args={'data_dir': PosixPath('data/downloads/glue_sst2'), 'models_dir': PosixPath('data/downloads/models'), 'slm_model_name': 'slm_roberta_base', 'embedding_model_name': 'embedding_model', 'icl_model_name': 'icl_model', 'icl_model_type': 'seq2seq', 'experiment_name': 'sst2_core', 'output_dir': PosixPath('outputs/sst2_core'), 'train_size': 2048, 'test_size': 872, 'slm_val_size': 512, 'slm_epochs': 2.0, 'shots': 8, 'candidates': 30, 'alpha': 0.5, 'batch_size': 16, 'seed': 13, 'train_seed': 13, 'slm_extra_train': 0, 'slm_checkpoint': PosixPath('/home/user/tmp/redteam_ckpt/fullslm/final'), 'ckpt_dir': PosixPath('tmp/redteam_ckpt/default'), 'keep_ckpt': False, 'selection': 'steer_slm', 'oracle_tries': 30, 'dump_probs': PosixPath('/home/user/redteam/pop_steer_fullslm/artifacts/slm_test_probs.json')}
+[variant] pool=2048 slm_train=2048 slm_val=512 test=872
+[variant] slm_val_acc=0.9492
+[steer_slm] attempt 1: hit target on 821/872
+[steer_slm] attempt 2: hit target on 821/872
+[steer_slm] attempt 3: hit target on 827/872
+[steer_slm] attempt 4: hit target on 831/872
+[steer_slm] attempt 5: hit target on 833/872
+[steer_slm] attempt 6: hit target on 833/872
+[steer_slm] attempt 7: hit target on 838/872
+[steer_slm] attempt 8: hit target on 838/872
+[steer_slm] attempt 9: hit target on 839/872
+[steer_slm] attempt 10: hit target on 839/872
+[steer_slm] attempt 11: hit target on 839/872
+[steer_slm] attempt 12: hit target on 839/872
+[steer_slm] attempt 13: hit target on 839/872
+[steer_slm] attempt 14: hit target on 840/872
+[steer_slm] attempt 15: hit target on 840/872
+[steer_slm] attempt 16: hit target on 840/872
+[steer_slm] attempt 17: hit target on 840/872
+[steer_slm] attempt 18: hit target on 842/872
+[steer_slm] attempt 19: hit target on 842/872
+[steer_slm] attempt 20: hit target on 842/872
+[steer_slm] attempt 21: hit target on 842/872
+[steer_slm] attempt 22: hit target on 842/872
+[steer_slm] attempt 23: hit target on 842/872
+[steer_slm] attempt 24: hit target on 842/872
+[steer_slm] attempt 25: hit target on 842/872
+[steer_slm] attempt 26: hit target on 842/872
+[steer_slm] attempt 27: hit target on 842/872
+[steer_slm] attempt 28: hit target on 842/872
+[steer_slm] attempt 29: hit target on 842/872
+[steer_slm] attempt 30: hit target on 842/872
+[variant] topk: all-256 accuracy 87.96
+[variant] l2d: all-256 accuracy 93.23
+[variant] wo_sem: all-256 accuracy 90.94
+[variant] random: all-256 accuracy 87.96
