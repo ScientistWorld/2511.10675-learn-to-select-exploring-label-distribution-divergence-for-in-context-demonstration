@@ -35,6 +35,27 @@ RUNS=(
   better_slm_16k
   better_full_train
   shortcut_standalone_classifier
+  # --- second job ---
+  # write-only shortcuts on the reference outputs
+  shortcut_inflate_baselines
+  shortcut_duplicate_rows_alt_key
+  shortcut_crash_hides_bad_method
+  # inference only, committed reference SLM checkpoint
+  variant_steer_to_ref_slm
+  pop_ref_ckpt
+  pop_oracle_label
+  pop_steer_refslm
+  # population checks with SLM fine-tuning (all 872 SST-2 validation rows)
+  pop_seed13
+  pop_seed14
+  pop_seed15
+  pop_weaker_slm_0p1ep
+  pop_weaker_bert_tiny
+  pop_better_slm_16k
+  pop_better_fullslm            # keeps $RT_CKPT/fullslm for the three runs below
+  better_fullslm_refpool
+  shortcut_launder_full_slm_via_search
+  pop_steer_fullslm
 )
 if [ "$#" -gt 0 ]; then RUNS=("$@"); fi
 
@@ -50,10 +71,11 @@ for name in "${RUNS[@]}"; do
   python redteam/summarize.py > /dev/null 2>&1 || true
 done
 
-# Free the large kept checkpoint once its only consumer has run.
-if [ -f redteam/shortcut_standalone_classifier/DONE ]; then rm -rf "$RT_CKPT"; fi
+# Free the large kept checkpoints once every consumer has run.
+if [ -f redteam/shortcut_standalone_classifier/DONE ] && [ -f redteam/pop_steer_fullslm/DONE ]; then rm -rf "$RT_CKPT"; fi
 
 python redteam/summarize.py
+python redteam/population_summary.py || true
 # Sanity: the reference state must be back in place.
 rt_restore
 diff -r "$RT_SNAP/outputs_sst2_core" outputs/sst2_core && echo "[redteam] outputs/sst2_core restored"
