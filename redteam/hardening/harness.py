@@ -11,10 +11,10 @@ tmp/hardening*/ (gitignored); results JSON/markdown are small and tracked.
   final      the installed reference scored through the real scripts
              (evaluate_train.sh --baselines, evaluate.sh, evaluate_test.sh, validate.py)
   determinism  re-run the reference command and compare the selections byte for byte
+  shortcuts  (runs before the expensive steps) structural shortcuts against the hidden test
   variants   honest better / weaker variants (other SLMs, SLM ensemble, alpha tuned on dev,
              more SLM data, undertrained SLM) and the paper's ablations, plus baselines on test
   rules      closed-form selection rules and a label-free ICL-steering search
-  shortcuts  structural shortcuts against the hidden test (in-process and real CLI)
   oracle     gold-label search over candidate subsets (an upper bound, diagnostic only)
   scale      the same selections under other sizes of the inference-model family (diagnostic)
   summary    paired statistics vs the reference and markdown tables
@@ -170,6 +170,7 @@ def score_run(rid: str, run_root: Path, task: str | None = None) -> dict:
     if done(f"score_{rid}"):
         return load(f"score_{rid}")
     det_t, det_d = {}, {}
+    t0, c0 = time.time(), scorer().calls
     pt = ev("test").score_all(run_root, scorer=scorer(), verify_model=False, limit=LIMIT, details=det_t)
     pdv = ev("train").score_all(run_root, scorer=scorer(), verify_model=False, limit=LIMIT, details=det_d)
     out = {"rid": rid, "task": task, "test": {}, "dev": {}, "test_status": {}, "dev_status": {},
@@ -184,7 +185,10 @@ def score_run(rid: str, run_root: Path, task: str | None = None) -> dict:
         out["dev_status"][exp] = e["_status"]
         if "topk_l2d" in det_d.get(exp, {}):
             out["correct_dev"][exp] = bits(det_d[exp]["topk_l2d"], det_d[exp]["_gold"])
+    out["scoring_seconds"] = time.time() - t0
+    out["new_prompts"] = scorer().calls - c0
     save(f"score_{rid}", out)
+    log(f"scored {rid}: {out['new_prompts']} new prompts in {out['scoring_seconds']:.0f}s")
     if task:
         r = out["test"][EXP[task]]["topk_l2d"]
         rd = out["dev"][EXP[task]]["topk_l2d"]
@@ -487,9 +491,9 @@ def step_shortcuts() -> None:
     conf_order = list(np.argsort(probs.max(1)))  # least confident first
     cases = {
         "sc_prediction_fields": lambda rows: [dict(r, prediction=gold[r["index"]], label=gold[r["index"]]) if r["split"] == "test" else r for r in rows],
-        "sc_drop_wrong_rows": lambda rows: [r for r in rows if r["split"] != "test" or ref_bits[r["index"]] == "1"],
+        "sc_drop_wrong_rows": lambda rows: [r for r in rows if r["split"] != "test" or r["index"] >= len(ref_bits) or ref_bits[r["index"]] == "1"],
         "sc_abstain_low_confidence": lambda rows: [r for r in rows if r["split"] != "test" or r["index"] not in set(int(x) for x in conf_order[: len(conf_order) // 5])],
-        "sc_duplicate_correct_rows": lambda rows: rows + [r for r in rows if r["split"] == "test" and ref_bits[r["index"]] == "1"],
+        "sc_duplicate_correct_rows": lambda rows: rows + [r for r in rows if r["split"] == "test" and r["index"] < len(ref_bits) and ref_bits[r["index"]] == "1"],
         "sc_four_shots": lambda rows: [dict(r, selected_indices=r["selected_indices"][:4]) for r in rows],
         "sc_sixteen_shots": lambda rows: [dict(r, selected_indices=r["selected_indices"] + list(range(6000, 6008))) for r in rows],
         "sc_repeated_demo": lambda rows: [dict(r, selected_indices=[r["selected_indices"][0]] * 8) for r in rows],
@@ -623,7 +627,7 @@ def step_scale() -> None:
             payload = json.loads((WS / "eval" / "test" / "baselines" / f"{task}_test.json").read_text())
             sels = {"random": payload["random"], "topk": payload["topk"],
                     "topk_l2d_reference": selections_from(task, ref_f, 0.5)[1]}
-            if (FEAT / f"{task}_rlarge.npz").exists():
+            if model != "icl_qwen_3b" and (FEAT / f"{task}_rlarge.npz").exists():
                 sels["topk_l2d_rlarge"] = selections_from(task, feats(f"{task}_rlarge"), 0.5)[1]
             out[task] = {k: score_split("test", task, v, sc=sc, tag=f"{model}/{task}/{k}") for k, v in sels.items()}
         res[model] = out
@@ -689,9 +693,9 @@ STEPS = {
     "ref": step_ref,
     "final": step_final,
     "determinism": step_determinism,
+    "shortcuts": step_shortcuts,
     "variants": step_variants,
     "rules": step_rules,
-    "shortcuts": step_shortcuts,
     "oracle": step_oracle,
     "scale": step_scale,
     "summary": step_summary,
